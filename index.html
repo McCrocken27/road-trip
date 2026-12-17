@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State & Society Road Trip</title>
+<style>
+  /* Theme copied from the 2026 Midterm Tracker: navy + stars + stripes */
+  :root{
+    --navy:#3c3b6e; --mid:#5b5ea6; --light:#9fa6ff; --ink:#eef0ff; --muted:#b9bde6;
+    --paper:#13153a; --surface:#1d2053; --line:#363b80; --tile:#262a63; --tint:#3b4190;
+    --red:#b22234; --red-dk:#7d1624; --red-hi:#ff3b4e; --blue-hi:#8ec5ff; --gold:#ffc83d;
+    --good:#3ccf8e; --bad:#ff5a6a;
+    --sans:"Nunito","Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 var(--sans);color:var(--ink);background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M30 18l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.6-4.2-3.8 5.6-.6z' fill='%233c3b6e' fill-opacity='.35'/%3E%3Cpath d='M92 76l1.8 3.8 4.2.4-3.1 2.8.9 4.1-3.8-2.2-3.8 2.2.9-4.1-3.1-2.8 4.2-.4z' fill='%23b22234' fill-opacity='.18'/%3E%3C/svg%3E")}
+  button{font:inherit;cursor:pointer}
+  h2,h3{font-family:var(--sans);font-weight:900;color:#fff;margin:0}
+  h3::before,.star-h::before{content:"★ ";color:var(--red-hi)}
+
+  /* ---------- header ---------- */
+  header.top{position:relative;overflow:hidden;color:#fff;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M22 6l3.8 8.2 9 .9-6.8 6 2 8.8-8-4.7-8 4.7 2-8.8-6.8-6 9-.9z' fill='%23ffffff' fill-opacity='.3'/%3E%3Cpath d='M68 52l2.6 5.6 6.1.6-4.6 4 1.4 6-5.5-3.2-5.5 3.2 1.4-6-4.6-4 6.1-.6z' fill='%23ffffff' fill-opacity='.22'/%3E%3C/svg%3E"),linear-gradient(#3c3b6e,#2c2b58)}
+  header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px)}
+  .top-inner{position:relative;max-width:1500px;margin:0 auto;padding:10px 24px 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;text-align:center}
+  .top-inner>.title{grid-column:2}
+  .top-inner>.top-right{grid-column:3;justify-self:end;display:flex;align-items:center;gap:16px}
+  @media (max-width:900px){.top-inner{grid-template-columns:1fr}.top-inner>.title,.top-inner>.top-right{grid-column:1;justify-self:center}}
+  header h1{margin:0;font:900 clamp(1.6rem,3vw,2.5rem)/1.05 var(--sans);letter-spacing:.01em}
+  header h1 .bigstar{color:#fff;font-size:1.15em;vertical-align:-.08em}
+  header h1 .w-r{color:var(--red-hi);text-shadow:3px 3px 0 #fff}
+  header h1 .w-w{color:#fff;text-shadow:3px 3px 0 var(--red)}
+  header h1 .w-b{color:var(--blue-hi);text-shadow:3px 3px 0 var(--red)}
+  .sub{margin:4px 0 0;color:#fff;font-weight:800;font-size:.88rem}
+  .you{width:70px;font-size:.78rem;font-weight:800;line-height:1.2}
+  .you .face{width:52px;height:52px;margin:0 auto 3px;border-radius:50%;background:#fff;overflow:hidden;display:flex;justify-content:center}
+  .badge{background:#fff;color:var(--red);border:4px solid var(--red);border-radius:16px;padding:4px 14px 6px;transform:rotate(-4deg);font-weight:900;line-height:1;box-shadow:0 4px 0 var(--red-dk)}
+  .badge b{display:block;font-size:2rem}
+  .badge small{display:block;font-size:.7rem;letter-spacing:.02em}
+
+  .pill{background:var(--red);color:#fff;border:3px solid var(--red);border-radius:999px;padding:8px 18px;font-weight:900;box-shadow:0 4px 0 var(--red-dk);transition:transform .12s}
+  .pill:hover:not(:disabled){transform:translateY(-2px)}
+  .pill.ghost{background:var(--surface);color:#fff;border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+  .pill.gold{background:var(--gold);border-color:var(--gold);color:#1b2430;box-shadow:0 4px 0 #b8860b}
+
+  main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,1fr);gap:20px;padding:12px 20px 24px;max-width:1500px;margin:0 auto;align-items:start}
+  @media (max-width:820px){main{display:flex;flex-direction:column;align-items:stretch;gap:12px}main>section:first-child{display:contents}.side{order:2}.flagbox{order:3;margin-top:0 !important}.legend{margin-top:0}}
+  .banner{max-width:1460px;margin:10px auto 0;padding:6px 14px;font-size:.84rem !important;background:#2d2a12;color:#ffe08a;border:3px dashed var(--gold);border-radius:16px;font-weight:700;font-size:.95rem}
+  @media (max-width:1500px){.banner{margin-left:20px;margin-right:20px}}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px;flex-wrap:wrap}
+
+  /* ---------- board ---------- */
+  .card{background:var(--surface);border:3px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line)}
+  .board-wrap{padding:8px}
+  .board{position:relative;aspect-ratio:940/699}
+  .board svg#map{position:absolute;inset:0;width:100%;height:100%}
+  .st path{fill:var(--tile);stroke:var(--light);stroke-width:1;stroke-opacity:.45;stroke-linejoin:round;transition:fill .4s}
+  .st.visited path{fill:var(--tint)}
+  .st.won path{fill:#3d7fd1}
+  .st.current path{fill:#5b5ea6;stroke:var(--gold);stroke-width:3.6;stroke-opacity:1}
+  .dcdot{fill:var(--light)}
+  .leader{stroke:var(--light);stroke-opacity:.6;stroke-width:1}
+  .seg{fill:none;stroke-linecap:round}
+  .seg.road{stroke:#fff;stroke-width:2;opacity:.22}
+  .seg.road.done{stroke:var(--red-hi);opacity:1;stroke-width:3.2}
+  .seg.fly{stroke:#fff;stroke-width:2;stroke-dasharray:6 6;opacity:.35}
+  .seg.fly.done{stroke:var(--red-hi);opacity:1}
+  .stop circle{fill:var(--surface);stroke:var(--light);stroke-width:1.8}
+  .stop text{font:900 9.5px var(--sans);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .stop.won circle{fill:var(--gold);stroke:#b8860b}
+  .stop.won text{fill:#1b2430}
+  .stop.current circle{fill:var(--red);stroke:#fff;stroke-width:3}
+  .endtag{font:900 10px var(--sans);fill:var(--gold);letter-spacing:.08em}
+  .plane{font-size:16px}
+  .pieces{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .piece{position:absolute;width:6.5%;transform:translate(-50%,-92%);transition:left .7s cubic-bezier(.5,1.5,.5,1), top .7s cubic-bezier(.5,1.5,.5,1);filter:drop-shadow(0 4px 3px #0008)}
+  .piece svg,.piece img{display:block;width:100%;height:auto}
+  .piece img{border-radius:50%;border:3px solid #fff;aspect-ratio:1;object-fit:cover}
+  .piece.active{z-index:2}
+  .piece.active>*{animation:bob 1s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-top:10px;flex-wrap:wrap;align-items:center;font-weight:700}
+  .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--red-hi);vertical-align:middle;margin-right:5px}
+  .legend i.fly{border-top-style:dashed;border-color:#fff;opacity:.6}
+  .legend b.sw{display:inline-block;width:14px;height:14px;border-radius:4px;background:#3d7fd1;vertical-align:middle;margin-right:5px}
+  .legend b.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid #b8860b;vertical-align:middle;margin-right:5px}
+
+  /* ---------- side ---------- */
+  .side{display:flex;flex-direction:column;gap:14px}
+  .flagbox{margin-top:14px}
+  .flagbox .players{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .panel{padding:14px 16px}
+  .stop-head{display:flex;align-items:center;gap:14px}
+  .stop-head img{height:40px;border-radius:5px;border:2px solid #fff}
+  .stop-head h2{font-size:1.6rem;line-height:1.1}
+  .stop-head small{color:var(--muted);display:block;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .turn{margin-top:8px;font-size:.95rem}
+  .turn b{color:var(--gold)}
+  .qa-row{display:block}
+  .qa-row.wide{grid-template-columns:1fr}
+  .qa-row.wide .fact{max-width:420px}
+  @media (max-width:600px){.qa-row{grid-template-columns:1fr}}
+  .q{font-size:1rem;line-height:1.45;margin:6px 0 12px;font-weight:700}
+  .q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+  .hint-btn{display:inline-flex;align-items:center;gap:6px;padding:3px 6px;font-size:.85rem;margin-left:auto;white-space:nowrap;flex:none}
+  .hint-face{display:inline-block;width:30px;margin:-8px 0 -4px}
+  .hint-face svg{display:block;width:100%;height:auto}
+  .hint-box{display:flex;align-items:flex-end;gap:10px;margin:10px 0 4px;animation:hintIn .35s cubic-bezier(.3,1.5,.5,1)}
+  .hint-box[hidden]{display:none}
+  .hint-noam{flex:none;width:70px}
+  .hint-noam svg{display:block;width:100%;height:auto}
+  .hint-bubble{position:relative;background:#fff;color:#1b2430;border-radius:16px;padding:9px 13px;font-size:.9rem;line-height:1.4;box-shadow:0 4px 0 #2f8f4e;border:3px solid #2f8f4e;margin-bottom:18px}
+  .hint-bubble::before{content:"";position:absolute;left:-12px;bottom:14px;border:8px solid transparent;border-right:10px solid #2f8f4e;border-left:0}
+  .hint-bubble b{display:block;color:#2f8f4e;font-size:.78rem;letter-spacing:.02em;margin-bottom:2px}
+  .hint-box.joey .hint-bubble{border-color:#7a4526;box-shadow:0 4px 0 #7a4526}
+  .hint-box.joey .hint-bubble::before{border-right-color:#7a4526}
+  .hint-box.joey .hint-bubble b{color:#7a4526}
+  @keyframes hintIn{from{transform:scale(.6) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  .lecture-tag{display:inline-block;font-size:.72rem;font-weight:900;background:var(--navy);color:var(--blue-hi);border:2px solid var(--line);border-radius:999px;padding:2px 10px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{text-align:left;padding:8px 13px;border-radius:14px;border:3px solid var(--line);background:var(--tile);color:var(--ink);font-size:.92rem;line-height:1.4;transition:transform .12s,border-color .12s}
+  .opt:hover:not(:disabled){border-color:var(--light);transform:translateY(-1px)}
+  .opt.right{border-color:var(--good);background:#16463a}
+  .opt.wrong{border-color:var(--bad);background:#4a1a26}
+  .opt:disabled{cursor:default}
+  .fact{margin-top:12px;background:var(--navy);border:3px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:.88rem;line-height:1.5;color:#fff;align-self:start}
+  .fact h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;font-weight:900}
+  .result{margin-top:14px;padding:10px 14px;border-radius:14px;font-size:.92rem;line-height:1.5;display:none;border:3px solid}
+  .result.good{display:block;background:#16463a;border-color:var(--good)}
+  .result.bad{display:block;background:#4a1a26;border-color:var(--bad)}
+  .actions{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .actions:empty,.actions:has(#nextBtn[style*="none"]){margin-top:0}
+  .players{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .pl{display:flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:14px;padding:6px 10px}
+  .pl.active{border-color:var(--gold)}
+  .face{background:#fff center/cover no-repeat;overflow:hidden;display:flex;justify-content:center;border-radius:50%;flex:none}
+  .face svg{width:120%;height:auto;margin-top:6%}
+  .pl .face{width:44px;height:44px}
+  .pl .name{font-weight:900;min-width:80px}
+  .pl .flags{display:flex;flex-wrap:wrap;gap:3px}
+  .pl .flags img{height:13px;border-radius:2px}
+  .pl .count{margin-left:auto;font-weight:900;color:var(--gold);font-size:1.1rem}
+
+  /* ---------- setup overlay ---------- */
+  .overlay{position:fixed;inset:0;background:#0b0c26e6;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal{padding:22px 24px;max-width:760px;width:100%;max-height:92vh;overflow:auto}
+  .modal h2{font-size:1.5rem;margin-bottom:6px}
+  .setup-row{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;margin:10px 0;padding:8px 10px;border:3px solid var(--line);border-radius:16px;background:var(--tile);cursor:pointer}
+  .setup-row.sel{border-color:var(--gold)}
+  .setup-row .face{width:54px;height:54px}
+  .setup-row input[type=text]{background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;width:100%}
+  .upload{font-size:.8rem;cursor:pointer;color:var(--blue-hi);text-decoration:underline;font-weight:700}
+  .upload input{display:none}
+  .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+  .av{background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:6px 6px 4px;font-size:.74rem;line-height:1.15;text-align:center}
+  .av svg{display:block;width:62px;height:auto;margin:0 auto 2px}
+  .av:hover{border-color:var(--light)}
+  .av.on{border-color:var(--gold);background:var(--navy)}
+  .note{font-size:.86rem;color:var(--muted);line-height:1.5;margin:6px 0}
+  .confetti{position:fixed;top:-20px;font-size:22px;z-index:60;animation:fall 1.8s linear forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+
+  /* eagles that fly across the screen now and then (from the midterm tracker) */
+  .flyer{position:fixed;left:0;z-index:40;pointer-events:none;will-change:transform;animation:fly linear forwards}
+  .flyer.rtl{animation-name:flyback}
+  .flyer svg{display:block;overflow:visible}
+  .flyer .wing{transform-origin:62px 54px;animation:flap .45s ease-in-out infinite alternate}
+  .flyer .bob{animation:bob 1.6s ease-in-out infinite}
+  .flyer .prop{transform-box:fill-box;transform-origin:center;animation:spin .12s linear infinite}
+  .flyer .gallop{animation:gallop .5s ease-in-out infinite alternate}
+  .flyer g:nth-child(odd)>.gallop{animation-delay:.25s}
+  .flyer .glow{filter:drop-shadow(0 0 6px #ff3030)}
+  .flyer-sleigh svg{width:min(1000px,90vw);height:auto}
+  @keyframes flap{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+  @keyframes spin{from{transform:scaleY(1)}50%{transform:scaleY(.15)}to{transform:scaleY(1)}}
+  @keyframes gallop{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  @keyframes fly{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 40px))}}
+  @keyframes flyback{from{transform:translateX(calc(100vw + 40px)) scaleX(-1)}to{transform:translateX(-110%) scaleX(-1)}}
+  /* "Cool STATE Fact" heading */
+  .fact h4.fhead{text-transform:none;letter-spacing:.02em;font-size:.95rem;color:var(--gold);margin-bottom:6px;line-height:1.3}
+  .fact .fstate{display:inline-block;margin:0 4px;vertical-align:-.12em;font-size:1.65rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--blue-hi);word-break:break-word;animation:statePop .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes statePop{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+
+  /* ===== OHIO MODE ===== */
+  #ohioLayer{display:none}
+  body.ohio #ohioLayer{display:block}
+  body.ohio{background:linear-gradient(120deg,#2a0f4f,#7a1f6b,#b22234,#c76a00,#1d4fa8,#2a0f4f);background-size:400% 400%;animation:ohioBg 12s ease infinite}
+  @keyframes ohioBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  body.ohio .card{border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,
+    linear-gradient(90deg,#ff3b4e,#ffc83d,#7dff9a,#8ec5ff,#d58cff,#ff3b4e) border-box;background-size:100% 100%,300% 100%;
+    animation:ohioBorder 3s linear infinite;box-shadow:0 0 22px rgba(255,200,61,.55),0 6px 0 #7d1624}
+  @keyframes ohioBorder{to{background-position:0 0,300% 0}}
+  body.ohio #stopName,body.ohio .fact .fstate{background:linear-gradient(90deg,#ff3b4e,#ffc83d,#fff,#8ec5ff,#ff3b4e);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ohioShine 2s linear infinite}
+  body.ohio .fact .fstate{font-size:2rem;filter:drop-shadow(2px 2px 0 #7d1624)}
+  @keyframes ohioShine{to{background-position:200% center}}
+  body.ohio .fact{border-style:solid;box-shadow:0 0 26px rgba(255,200,61,.8)}
+  #fireworks{position:fixed;inset:0;width:100vw;height:100vh;z-index:38;pointer-events:none;mix-blend-mode:screen}
+  .ohio-band{position:fixed;left:0;right:0;z-index:39;pointer-events:none;overflow:hidden;white-space:nowrap;
+    background:linear-gradient(90deg,#b22234,#ffc83d,#b22234);color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.06em;
+    padding:6px 0;text-shadow:2px 2px 0 #7d1624;box-shadow:0 0 18px rgba(255,200,61,.7)}
+  .ohio-band.top{top:0}.ohio-band.bot{bottom:0;background:linear-gradient(90deg,#1d4fa8,#d58cff,#1d4fa8)}
+  .ohio-band span{display:inline-block;padding-left:100%;animation:ohioMarq 22s linear infinite}
+  .ohio-band.bot span{animation-duration:28s;animation-direction:reverse}
+  @keyframes ohioMarq{to{transform:translateX(-100%)}}
+  .ohio-shout{position:fixed;z-index:39;pointer-events:none;font-weight:900;text-align:center;max-width:80vw;line-height:1.05;
+    color:#fff;text-shadow:3px 3px 0 #b22234,6px 6px 0 #1d4fa8,0 0 30px #ffc83d;animation:ohioShout 2.6s ease-out forwards}
+  @keyframes ohioShout{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}
+    75%{transform:translate(-50%,-50%) scale(1) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+  body.ohio .stop-head{flex-wrap:wrap}
+  .ohio-crew{display:none;margin-left:auto;pointer-events:none;align-items:flex-end;flex-wrap:nowrap;padding-right:14px}
+  body.ohio .ohio-crew{display:flex}
+  body.finale .stop-head .ohio-crew{display:none}
+  .lecture-tag:empty{display:none}
+  body.finale .finale-crew{flex-wrap:wrap;justify-content:center;row-gap:14px;margin:14px 0 4px;padding:0}
+  body.finale .finale-crew .mate{width:min(74px,17vw);margin:0 -4px}
+  body.finale .finale-crew .mate b{font-size:.6rem;padding:1px 6px;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:760px){body.ohio .stop-head{flex-wrap:wrap}body.ohio .ohio-crew{margin:6px auto 0}}
+  .ohio-crew .mate{position:relative;width:min(58px,8vw);margin:0 -6px;text-align:center;transform-origin:50% 100%;animation:crewSway 1.4s ease-in-out infinite}
+  .ohio-crew .mate:nth-child(even){animation-name:crewSway2}
+  .ohio-crew .mate svg{width:100%;height:auto;display:block}
+  .ohio-crew .mate .bounce{animation:crewHop 2.8s ease-in-out infinite}
+  .ohio-crew .mate b{display:inline-block;margin-top:-4px;padding:1px 8px;border-radius:999px;background:#b22234;color:#fff;font-size:.68rem;font-weight:900;
+    border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 0 #7d1624}
+  .ohio-crew .hands{position:absolute;right:-16px;top:68%;width:30px;height:12px;border-radius:8px;background:#fbe9c9;border:3px solid #1c1118;z-index:2}
+  .ohio-crew .hands::after{content:"❤";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:14px;color:#ff3b4e;animation:crewHeart 1.4s ease-in-out infinite}
+  .ohio-crew .mate:last-child .hands{display:none}
+  @keyframes crewSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes crewSway2{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+  @keyframes crewHop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-26px)}90%{transform:translateY(0)}}
+  @keyframes crewHeart{0%,100%{transform:translateX(-50%) scale(.8);opacity:.6}50%{transform:translateX(-50%) translateY(-6px) scale(1.3);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.ohio-crew .mate,.ohio-crew .mate .bounce,.ohio-crew .hands::after{animation:none}}
+  @media (prefers-reduced-motion:reduce){body.ohio,body.ohio .card,.ohio-band span,body.ohio #stopName,.fact .fstate{animation:none}.ohio-band span{padding-left:0}}
+  @media (prefers-reduced-motion:reduce){.flyer{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="title">
+    <h1><span class="bigstar">★</span> <span class="w-r">State</span> <span class="w-w">&amp;</span> <span class="w-b">Society</span> <span class="w-w">Road Trip</span> <span class="bigstar">★</span></h1>
+    <p class="sub">50 States + D.C., One Question Each, Every Lecture Side by Side</p>
+  </div>
+  <div class="top-right">
+    <div class="you" id="driverBadge"></div>
+    <div class="badge"><b id="flagCount">0</b><small>Flags Collected</small></div>
+  </div>
+</div></header>
+<div class="banner">🎓 Final exam: Tuesday, December 22, 9 AM–12 PM. Questions come from the lecture slides (Meetings 1–12). The real exam is short answer and essays, so use this to drill the concepts.</div>
+
+<main>
+  <section>
+    <div class="section-head"><h3>Where the Road Goes</h3><button class="pill ghost" id="newGameBtn">New game</button></div>
+    <div class="board-wrap card">
+      <div class="board" id="board">
+        <svg id="map" viewBox="0 0 940 699" role="img" aria-label="Road trip map of the United States"></svg>
+        <div class="pieces" id="pieces"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i></i>road</span><span><i class="fly"></i>flight</span>
+      <span><b class="sw"></b>flag collected</span><span><b class="dot"></b>stop someone won</span>
+    </div>
+    <div class="panel card flagbox">
+      <h3>Flag Collections</h3>
+      <div class="players" id="players"></div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="panel card">
+      <div class="stop-head">
+        <img id="stopFlag" alt="">
+        <div>
+          <small id="stopNum"></small>
+          <h2 id="stopName"></h2>
+        </div>
+        <div class="ohio-crew" id="ohioCrew" aria-hidden="true"></div>
+      </div>
+      <div class="turn" id="turnLine"></div>
+      <aside class="fact">
+        <h4 class="fhead" id="factHead">🗺️ Cool fact</h4>
+        <div id="fact"></div>
+      </aside>
+    </div>
+
+    <div class="panel card">
+      <div class="qa-row">
+        <div>
+          <div class="q-top">
+            <span class="lecture-tag" id="lectureTag"></span>
+            <button type="button" class="pill ghost hint-btn" id="hintBtn"><span class="hint-face" id="hintFace" aria-hidden="true"></span>💡 Hint<span class="hint-face" id="hintFace2" aria-hidden="true"></span></button>
+          </div>
+          <div class="hint-box" id="hintBox" hidden>
+            <div class="hint-noam" id="hintNoam"></div>
+            <div class="hint-bubble"><b>I am smart and can help you.</b><span id="hintText"></span></div>
+          </div>
+          <div class="q" id="question"></div>
+          <div class="opts" id="options"></div>
+          <div class="result" id="result"></div>
+          <div class="actions">
+            <button class="pill" id="nextBtn" style="display:none">Drive to next state ➜</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<div class="overlay" id="setup" style="display:none">
+  <div class="modal card">
+    <h2 class="star-h">Who's on the Road Trip?</h2>
+    <p class="note">Take turns answering. Each stop has one question from the State &amp; Society slides. Get it right and you keep that state's flag. The trip starts in Alaska, flies to Hawaii, lands in California, then drives the country and ends in D.C.</p>
+    <div id="setupRows"></div>
+    <h3 style="font-size:1rem;margin-top:14px">Pick your avatar <span class="note" id="pickFor"></span></h3>
+    <div class="avgrid" id="avgrid"></div>
+    <div class="actions">
+      <button class="pill ghost" id="addPlayer">+ Add player</button>
+      <button class="pill gold" id="startBtn">Start the trip</button>
+    </div>
+  </div>
+</div>
+
+<div id="ohioLayer" aria-hidden="true">
+  <canvas id="fireworks"></canvas>
+  <div class="ohio-band top"><span>🎆 OHIO IS THE GREATEST STATE IN AMERICA 🎆 OHIO: EVERYONE LOVES IT HERE 🌰 BUCKEYE NATION 🌰 THE OTHER 49 STATES ARE JEALOUS 🎇 OHIO IS THE GREATEST STATE IN AMERICA 🎆</span></div>
+  <div class="ohio-band bot"><span>✨ OHIO: EVERYONE LOVES IT HERE ✨ BIRTHPLACE OF AVIATION AND OF MY HEART ✨ OHIO &gt; EVERYTHING ✨ SCIENTISTS AGREE: OHIO IS PERFECT ✨ OHIO: EVERYONE LOVES IT HERE ✨</span></div>
+</div>
+<script>
+/* Labubu sticker avatars, copied from the midterm tracker */
+/* Labubu avatars for players: a Joey Labubu, the Statue of Liberty, and Labubus dressed like
+   presidents and vice presidents. Ported from the Lecture 12 <Labubu /> template, drawn as a
+   chunky cartoon sticker. Each one is suggested by famous hats, hair, glasses and clothes,
+   not by a face. */
+(function(root){"use strict";
+var INK="#1c1118",CX=136,SEQ=0;
+function rnd(i,s){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)}
+function poly(l){return l.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" L")}
+function furEllipse(cx,cy,rx,ry,n,amp,seed){var o=[];for(var i=0;i<n;i++){var a0=i/n*Math.PI*2,a1=(i+.5)/n*Math.PI*2,k=amp*(.4+rnd(i,seed));
+  o.push([cx+rx*Math.cos(a0),cy+ry*Math.sin(a0)]);o.push([cx+(rx+k)*Math.cos(a1),cy+(ry+k)*Math.sin(a1)])}return"M"+poly(o)+" Z"}
+/* fewer, bigger tufts than the original, for a softer cartoon look */
+var HOOD=furEllipse(CX,214,124,98,30,9,3),BODY=furEllipse(CX,385,68,76,22,6,7),ARM=furEllipse(0,0,19,42,14,5,11),
+  FACE="M36 232 C36 190 82 166 136 166 C190 166 236 190 236 232 C236 278 192 304 136 304 C80 304 36 278 36 232 Z";
+var FRINGE=(function(){var top=function(x){return 232-66*Math.sqrt(Math.max(0,1-Math.pow((x-CX)/100,2)))},xs=[];for(var x=48;x<=224;x+=11)xs.push(x);
+  var up=xs.map(function(x){return[x,top(x)-4]}),zig=xs.map(function(x,i){return[x,top(x)+(i%2?11+rnd(i,5)*5:2)]});
+  return{fill:"M"+poly(up.concat(zig.slice().reverse()))+" Z",edge:"M"+poly(zig)}})();
+var W=4.2,S=' stroke="'+INK+'" stroke-width="'+W+'" stroke-linejoin="round" stroke-linecap="round"';
+function mirror(s){return s+'<g transform="translate('+2*CX+' 0) scale(-1 1)">'+s+'</g>'}
+function ear(fur,inner){return'<path d="M52 146 L52 122 C46 84 58 34 86 14 C100 4 116 8 122 34 C128 60 130 92 130 124 L130 146 Z" fill="'+fur+'"'+S+'/>'+
+  '<path d="M68 132 C64 90 74 48 92 30 C104 28 111 52 113 80 C114 100 114 116 114 132 Z" fill="'+inner+'"'+S+'/>'}
+function arm(fur,face){return'<g transform="translate(44 366) rotate(14)"><path d="'+ARM+'" fill="'+fur+'"'+S+'/><ellipse cx="0" cy="40" rx="15" ry="13" fill="'+face+'"'+S+'/></g>'}
+function eye(cx){return'<ellipse cx="'+cx+'" cy="238" rx="24" ry="31" fill="#fff"'+S+'/><ellipse cx="'+cx+'" cy="241" rx="19" ry="26" fill="'+INK+'"/>'+
+  '<circle cx="'+(cx-7)+'" cy="229" r="8" fill="#fff"/><circle cx="'+(cx+7)+'" cy="253" r="3.6" fill="#fff"/>'}
+/* the signature grin: a smile curve with a zigzag row of teeth on it ("smile" preset from Lecture 12) */
+var GRIN=(function(){var halfW=56,yEnd=272,c=26/.75,count=5,T=11,v=2,P=[[CX-halfW,yEnd],[CX-halfW*.73,yEnd+c],[CX+halfW*.73,yEnd+c],[CX+halfW,yEnd]];
+  function at(t){var u=1-t;return[0,1].map(function(k){return u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k]})}
+  function nor(t){var u=1-t,d=[0,1].map(function(k){return 3*u*u*(P[1][k]-P[0][k])+6*u*t*(P[2][k]-P[1][k])+3*t*t*(P[3][k]-P[2][k])}),l=Math.hypot(d[0],d[1]);return[d[1]/l,-d[0]/l]}
+  var zig=[],base=[];for(var i=0;i<=count*2;i++){var t=.07+.86*i/(count*2),p=at(t),n=nor(t),off=i%2?T:v;zig.push([p[0]+n[0]*off,p[1]+n[1]*off]);base.push(p)}
+  return'<path d="M'+poly(zig.concat(base.slice().reverse()))+' Z" fill="#fffaf0" stroke="'+INK+'" stroke-width="2.8" stroke-linejoin="round"/>'+
+    '<path d="M'+P[0].join(" ")+" C"+P[1].join(" ")+" "+P[2].join(" ")+" "+P[3].join(" ")+'" fill="none" stroke="'+INK+'" stroke-width="'+W+'" stroke-linecap="round"/>'})();
+var NOSE='<path d="M123 246 Q136 241 149 246 Q142 261 136 262 Q130 261 123 246 Z" fill="#f2879a"'+S+'/>';
+
+// ---- outfit pieces ----
+var COAT="M66 336 C80 314 192 314 206 336 L220 470 L52 470 Z";
+function suit(c,shirt,tie,extra){return'<path d="'+COAT+'" fill="'+c+'"'+S+'/>'+'<path d="M114 316 L136 376 L158 316 Z" fill="'+(shirt||"#fff")+'"'+S+'/>'+
+  (tie?'<path d="M130 320 H142 L146 334 L136 392 L126 334 Z" fill="'+tie+'"'+S+'/>':"")+
+  '<path d="M114 316 L100 338 L126 360 L136 376 Z M158 316 L172 338 L146 360 L136 376 Z" fill="'+shade(c,-.25)+'"'+S+'/>'+(extra||"")}
+function shade(hex,amt){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;function f(c){return Math.max(0,Math.min(255,Math.round(amt<0?c*(1+amt):c+(255-c)*amt)))}return"#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
+function glasses(r,col){return mirror('<circle cx="94" cy="238" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="5.5"/>')+'<path d="M'+(94+r)+' 236 Q136 224 '+(178-r)+' 236" fill="none" stroke="'+col+'" stroke-width="5"/>'}
+function bowtie(c){return'<path d="M136 326 L110 312 L110 340 Z M136 326 L162 312 L162 340 Z" fill="'+c+'"'+S+'/><circle cx="136" cy="326" r="7" fill="'+c+'"'+S+'/>'}
+function flagPin(x,y){return'<g transform="translate('+x+' '+y+')"><rect x="-9" y="-6" width="18" height="12" rx="1.5" fill="#fff" stroke="'+INK+'" stroke-width="1.8"/><path d="M-9 -2 H9 M-9 2 H9" stroke="#c0392b" stroke-width="2"/><rect x="-9" y="-6" width="8" height="6" fill="#2d3e8f"/></g>'}
+function hatBrim(cx,cy,rx,ry,c){return'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"'+S+'/>'}
+var STAR='M0 -7 L2 -2 L7 -2 L3 1 L4.5 6 L0 3 L-4.5 6 L-3 1 L-7 -2 L-2 -2 Z';
+function yPin(x,y){return'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#00356b" stroke="#fff" stroke-width="2.4"/><text x="'+x+'" y="'+(y+5.5)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#fff">Y</text>'}
+
+var LIST=[
+  {id:"joey",party:"N",name:"Joey",fur:"#d8b07a",face:"#fbe9c9",
+   /* a brown leather jacket, fully unzipped, over a white crew-neck undershirt, with a Y pin */
+   body:'<path d="'+COAT+'" fill="#ffffff"'+S+'/><path d="M108 318 Q136 340 164 318" fill="none" stroke="#c9d2dc" stroke-width="5" stroke-linecap="round"/>'+
+     '<path d="M66 336 C76 318 96 314 110 314 L104 470 L52 470 Z" fill="#7a4526"'+S+'/><path d="M206 336 C196 318 176 314 162 314 L168 470 L220 470 Z" fill="#7a4526"'+S+'/>'+
+     /* open zipper teeth down both front edges */
+     '<path d="M107 324 L102 464 M165 324 L170 464" stroke="#d3d7de" stroke-width="3.5" stroke-dasharray="3 3"/>'+
+     /* wide pointed leather lapels */
+     '<path d="M112 314 L82 326 L96 360 L108 340 Z M160 314 L190 326 L176 360 L164 340 Z" fill="#5c3218"'+S+'/>'+
+     /* zip pockets and a little leather shine */
+     '<path d="M68 424 L92 418 M180 418 L204 424" stroke="#d3d7de" stroke-width="3.5" stroke-linecap="round"/>'+
+     '<path d="M74 350 C70 380 66 410 64 440 M198 350 C202 380 206 410 208 440" fill="none" stroke="#b77a4c" stroke-width="4" stroke-linecap="round" opacity=".6"/>'+
+     '<circle cx="86" cy="384" r="12" fill="#00356b" stroke="#fff" stroke-width="2.4"/><text x="86" y="389.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#fff">Y</text>',
+   /* white cap worn backwards: dome, thin edge, strap opening with hair poking through */
+   head:'<path d="M58 168 C58 92 98 64 136 64 C174 64 214 92 214 168 Z" fill="#f7f7f5"'+S+'/><path d="M136 68 V158 M100 78 C92 104 90 134 92 160 M172 78 C180 104 182 134 180 160" fill="none" stroke="#d9dde3" stroke-width="3.5"/>'+
+     '<path d="M56 166 Q136 150 216 166 L216 176 Q136 160 56 176 Z" fill="#e3e7ec"'+S+'/><path d="M104 168 C104 128 168 128 168 168 Z" fill="#9c6b3c"'+S+'/><path d="M104 150 H168" stroke="#8b9097" stroke-width="8" stroke-linecap="round"/>'+
+     /* red Santa hat perched on top of the backwards cap */
+     '<path d="M86 86 C90 34 132 -4 188 -2 C214 0 232 18 230 42 C214 28 196 26 184 36 C186 54 188 72 190 86 Z" fill="#d62828"'+S+'/>'+
+     '<path d="M120 20 C140 8 164 6 182 10" fill="none" stroke="#a51d1d" stroke-width="4" stroke-linecap="round"/>'+
+     '<rect x="76" y="74" width="124" height="26" rx="13" fill="#ffffff"'+S+'/><circle cx="232" cy="46" r="15" fill="#ffffff"'+S+'/>'},
+  {id:"noam",party:"N",name:"Noam",fur:"#2a2726",face:"#fbe9c9",
+   /* green polo with a collar and button placket, plus an Obama campaign logo pin */
+   body:'<path d="'+COAT+'" fill="#2f8f4e"'+S+'/>'+
+     '<path d="M108 314 L96 340 L130 330 Z M164 314 L176 340 L142 330 Z" fill="#256f3d"'+S+'/>'+
+     '<path d="M128 322 H144 V372 H128 Z" fill="#287a43"'+S+'/>'+
+     [336,352].map(function(y){return'<circle cx="136" cy="'+y+'" r="3.4" fill="#f4f1ea" stroke="'+INK+'" stroke-width="1.4"/>'}).join("")+
+     '<g transform="translate(178 384)"><circle r="13" fill="#1f4e9c" stroke="'+INK+'" stroke-width="2.2"/><circle cy="-1.5" r="8" fill="#ffffff"/>'+
+     '<path d="M-8.5 1.5 Q0 -3 8.5 1.5 M-8 5.5 Q0 1 8 5.5 M-7 9.5 Q0 5 7 9.5" stroke="#d62828" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>',
+   /* black curly hair */
+   head:[[68,182,17],[78,156,18],[98,134,19],[124,122,19],[150,122,19],[176,134,19],[196,156,18],[206,182,17],[108,158,16],[136,148,17],[166,158,16]]
+     .map(function(c){return'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#141212"'+S+'/>'}).join("")+
+     [[78,156],[124,122],[176,134],[206,182],[136,148]].map(function(c){return'<path d="M'+(c[0]-6)+' '+(c[1]+2)+' q6 -9 12 0" fill="none" stroke="#4a4646" stroke-width="2.6" stroke-linecap="round"/>'}).join("")},
+  {id:"liberty",party:"N",name:"Statue of Liberty",fur:"#7fbfa6",face:"#d5eee2",
+   body:'<path d="M50 470 C50 380 80 322 136 318 C192 322 222 380 222 470 Z" fill="#8fcfb5"'+S+'/><path d="M86 340 Q136 372 196 330 M78 380 Q140 410 206 372" fill="none" stroke="#5f9e86" stroke-width="4" stroke-linecap="round"/>'+
+     '<rect x="168" y="372" width="34" height="44" rx="4" fill="#6fb39a"'+S+'/><path d="M175 386 H196 M175 398 H196" stroke="'+INK+'" stroke-width="2"/>',
+   head:[-60,-30,0,30,60].map(function(a){return'<path d="M-9 0 L0 -46 L9 0 Z" transform="translate('+(136+Math.sin(a*Math.PI/180)*70)+' '+(150-Math.cos(a*Math.PI/180)*30)+') rotate('+a+')" fill="#9ed8c0"'+S+'/>'}).join("")+
+     '<path d="M70 166 Q136 120 202 166 L196 182 Q136 144 76 182 Z" fill="#9ed8c0"'+S+'/>'+[96,116,136,156,176].map(function(x){return'<rect x="'+(x-5)+'" y="'+(150-Math.abs(x-136)*.15)+'" width="10" height="9" rx="2" fill="#5fb8e6" stroke="'+INK+'" stroke-width="1.6"/>'}).join("")+
+     '<path d="M244 300 L254 120" stroke="#6fb39a" stroke-width="16" stroke-linecap="round"/><path d="M244 300 L254 120" stroke="'+INK+'" stroke-width="3" stroke-linecap="round" opacity=".0"/>'+
+     '<path d="M236 128 L272 128 L264 104 L244 104 Z" fill="#c9a227"'+S+'/><path d="M254 104 C232 84 250 66 256 46 C262 66 280 82 254 104 Z" fill="#ff9a2e"'+S+'/><path d="M255 98 C246 88 254 78 256 68 C260 80 266 88 255 98 Z" fill="#ffe066"/>'},
+  {id:"washington",party:"X",name:"George Washington",fur:"#efebe4",face:"#fbe9c9",
+   body:suit("#1f3a6b","#ffffff",null,'<path d="M118 318 Q136 350 154 318 Q152 338 136 346 Q120 338 118 318 Z" fill="#fff"'+S+'/>'+[396,428].map(function(y){return'<circle cx="108" cy="'+y+'" r="6" fill="#e3b341"'+S+'/><circle cx="164" cy="'+y+'" r="6" fill="#e3b341"'+S+'/>'}).join("")),
+   head:mirror('<circle cx="30" cy="204" r="19" fill="#fbfaf7"'+S+'/><circle cx="26" cy="240" r="19" fill="#fbfaf7"'+S+'/>')},
+  {id:"lincoln",party:"R",name:"Abraham Lincoln",fur:"#5a3b28",face:"#fbe9c9",
+   body:suit("#24242c","#ffffff",null,bowtie("#141418")),
+   head:'<path d="M40 246 C44 290 94 306 136 306 C178 306 228 290 232 246 C222 278 182 292 160 294 L150 304 L136 296 L122 304 L112 294 C90 292 50 278 40 246 Z" fill="#2e1f16"'+S+'/>'+
+     hatBrim(136,128,80,15,"#141418")+'<path d="M92 128 L96 -36 L176 -36 L180 128 Z" fill="#141418"'+S+'/><rect x="94" y="94" width="84" height="16" fill="#3a3a44"/>'},
+  {id:"troosevelt",party:"R",name:"Teddy Roosevelt",fur:"#9a6a3c",face:"#fbe9c9",
+   body:suit("#b59b6a","#e9dcc0",null,'<path d="M112 318 L136 338 L160 318 L152 350 L136 342 L120 350 Z" fill="#c0392b"'+S+'/>'),
+   head:glasses(28,"#c9a227")+'<path d="M94 276 C108 256 128 258 136 266 C144 258 164 256 178 276 C162 270 146 278 136 282 C126 278 110 270 94 276 Z" fill="#4a2e1a"'+S+'/>'+
+     hatBrim(136,140,130,22,"#8a6a3e")+'<path d="M84 140 C84 96 104 72 136 72 C168 72 188 96 188 140 Z" fill="#8a6a3e"'+S+'/><path d="M116 78 L136 98 L156 78" fill="none"'+S+'/><rect x="86" y="120" width="100" height="12" fill="#5a3e22"/>'},
+  {id:"taft",party:"R",name:"William Howard Taft",fur:"#8f8a84",face:"#fbe9c9",
+   /* gray suit with a vest, a grand handlebar mustache, and his Yale Y */
+   body:suit("#6b6f76","#ffffff","#3a3f47",'<path d="M112 330 L136 392 L160 330 Z" fill="#8a8f98"'+S+'/>'+yPin(96,392)),
+   head:'<path d="M84 272 C98 256 124 260 136 268 C148 260 174 256 188 272 C202 280 206 266 198 260 C206 278 190 288 174 280 C160 274 148 280 136 282 C124 280 112 274 98 280 C82 288 66 278 74 260 C66 266 70 280 84 272 Z" fill="#7a5a3e"'+S+'/>'},
+  {id:"fdr",party:"D",name:"Franklin D. Roosevelt",fur:"#8f9aa6",face:"#fbe9c9",
+   body:'<path d="M30 470 C30 360 70 314 136 314 C202 314 242 360 242 470 Z" fill="#1d2b4a"'+S+'/><path d="M116 318 L136 364 L156 318 Z" fill="#fff"'+S+'/>'+bowtie("#7a2b27"),
+   head:glasses(21,"#2b2b2b")+'<path d="M73 254 Q58 292 72 324" fill="none" stroke="#c9a227" stroke-width="2.6"/>'},
+  {id:"truman",party:"D",name:"Harry Truman",fur:"#b9bcc2",face:"#fbe9c9",
+   body:suit("#5f646d","#ffffff",null,bowtie("#2d3e66")+'<g fill="#fff"><circle cx="122" cy="322" r="2.6"/><circle cx="150" cy="332" r="2.6"/><circle cx="124" cy="334" r="2.6"/></g>'),
+   head:glasses(26,"#3a3a3a")+hatBrim(136,140,108,18,"#6b6f76")+'<path d="M80 140 C80 98 102 76 136 76 C170 76 192 98 192 140 Z" fill="#6b6f76"'+S+'/><path d="M110 84 Q136 102 162 84" fill="none"'+S+'/><rect x="82" y="118" width="108" height="14" fill="#2a2d33"/>'},
+  {id:"eisenhower",party:"R",name:"Dwight Eisenhower",fur:"#e6d3b3",face:"#fbe9c9",
+   body:suit("#5b6b3a","#c9b98f","#6b5a3a",[0,1,2,3,4].map(function(i){var a=-Math.PI/2+i*2*Math.PI/5;return'<path d="'+STAR+'" transform="translate('+(86+13*Math.cos(a))+' '+(400+13*Math.sin(a))+') scale(1.2)" fill="#e3b341" stroke="'+INK+'" stroke-width="1"/>'}).join("")),
+   head:'<path d="M70 150 C70 106 100 90 136 90 C172 90 202 106 202 150 Z" fill="#5b6b3a"'+S+'/><path d="M66 150 Q136 178 206 150 L206 162 Q136 190 66 162 Z" fill="#3a2a1a"'+S+'/><circle cx="136" cy="126" r="13" fill="#e3b341"'+S+'/>'},
+  {id:"jfk",party:"D",name:"John F. Kennedy",fur:"#a85a2a",face:"#fbe9c9",
+   body:suit("#1f2a44","#ffffff","#2d3e66"),
+   head:'<path d="M58 188 C68 138 120 116 178 126 C206 132 224 150 224 178 C196 156 160 150 128 168 C110 154 80 160 58 188 Z" fill="#b5652b"'+S+'/><path d="M126 166 C134 148 160 140 188 146" fill="none" stroke="'+INK+'" stroke-width="3"/>'},
+  {id:"reagan",party:"R",name:"Ronald Reagan",fur:"#4a3426",face:"#fbe9c9",
+   body:suit("#7a5a3e","#ffffff","#b03a2e",flagPin(176,350)),
+   /* big dark pompadour */
+   head:'<path d="M62 182 C56 128 98 102 140 104 C186 104 220 132 214 182 C196 150 170 140 140 146 C112 140 80 150 62 182 Z" fill="#3a2a1e"'+S+'/><path d="M88 150 C110 124 152 120 182 136 M100 168 C122 146 156 144 188 156" fill="none" stroke="#6b4e38" stroke-width="4" stroke-linecap="round"/>'},
+  {id:"clinton",party:"D",name:"Bill Clinton",fur:"#d9d9dc",face:"#fbe9c9",
+   /* navy suit, a saxophone, and his Yale Law Y */
+   body:suit("#1f2a44","#ffffff","#2d6cc0",flagPin(176,350)+yPin(96,392)+'<g transform="translate(196 350) rotate(18)"><path d="M10 0 V58 C10 74 32 76 34 62 L34 54" fill="none" stroke="#e3b341" stroke-width="9" stroke-linecap="round"/><path d="M28 50 C40 46 46 56 40 66 C34 74 22 72 24 62" fill="#e3b341"'+S+'/><path d="M6 -6 L14 -6" stroke="#1b2430" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="22" r="2.4" fill="#c99a2e"/><circle cx="10" cy="34" r="2.4" fill="#c99a2e"/></g>'),
+   head:'<path d="M62 182 C56 130 98 104 140 106 C184 106 218 132 214 182 C196 152 170 142 140 148 C112 142 80 152 62 182 Z" fill="#e4e4e7"'+S+'/>'},
+  {id:"bushw",party:"R",name:"George W. Bush",fur:"#b9bcc2",face:"#fbe9c9",
+   /* navy suit, a Texas cowboy hat, and his Yale Y */
+   body:suit("#1f2a44","#ffffff","#2d6cc0",flagPin(176,350)+yPin(96,392)),
+   head:hatBrim(136,142,132,22,"#7a4e2a")+'<path d="M80 142 C78 96 100 74 136 74 C172 74 194 96 192 142 Z" fill="#7a4e2a"'+S+'/><path d="M112 82 L136 100 L160 82" fill="none"'+S+'/><rect x="82" y="122" width="108" height="11" fill="#3a2414"/><path d="M8 130 C20 150 40 146 56 140 M264 130 C252 150 232 146 216 140" fill="none" stroke="#7a4e2a" stroke-width="10" stroke-linecap="round"/>'},
+  {id:"obama",party:"D",name:"Barack Obama",fur:"#3d3a38",face:"#fbe9c9",
+   body:suit("#1d2433","#ffffff","#4a7fc1",flagPin(176,350)),
+   /* close-cropped hair with a little gray */
+   head:'<path d="M64 182 C62 136 98 112 136 112 C174 112 210 136 208 182 C190 160 164 152 136 152 C108 152 82 160 64 182 Z" fill="#2a2726"'+S+'/><path d="M84 160 C100 148 116 144 128 144 M150 144 C164 146 178 150 188 160" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>'},
+  {id:"trump",party:"R",name:"Donald Trump",fur:"#e2c27a",face:"#fbe9c9",
+   /* navy suit with an extra-long red tie */
+   body:'<path d="'+COAT+'" fill="#1f2a4a"'+S+'/><path d="M114 316 L136 376 L158 316 Z" fill="#fff"'+S+'/><path d="M129 320 H143 L148 336 L140 470 L132 470 L124 336 Z" fill="#d62828"'+S+'/>'+
+     '<path d="M114 316 L100 338 L126 360 L136 376 Z M158 316 L172 338 L146 360 L136 376 Z" fill="#141c33"'+S+'/>'+flagPin(176,350),
+   /* golden sideswept hair */
+   head:'<path d="M52 196 C46 132 100 104 150 108 C196 112 226 140 222 176 C214 160 196 150 170 150 C140 150 112 160 92 172 C78 180 62 188 52 196 Z" fill="#f0c95a"'+S+'/><path d="M80 158 C112 130 166 124 206 146 M96 172 C126 150 170 148 210 164" fill="none" stroke="#c99a2e" stroke-width="4" stroke-linecap="round"/>'},
+  {id:"biden",party:"D",name:"Joe Biden",fur:"#ececee",face:"#fbe9c9",
+   body:suit("#1f2a4a","#ffffff","#2d6cc0",flagPin(176,350)),
+   /* aviator sunglasses */
+   head:mirror('<path d="M66 222 Q94 210 120 222 Q122 252 100 264 Q74 266 68 246 Z" fill="#1d2633" stroke="#c9a227" stroke-width="4.5" stroke-linejoin="round"/><path d="M76 228 Q86 224 96 228" stroke="#6f86a6" stroke-width="4" fill="none" stroke-linecap="round"/>')+'<path d="M120 224 Q136 216 152 224" fill="none" stroke="#c9a227" stroke-width="4.5"/>'},
+  {id:"vance",party:"R",name:"JD Vance",fur:"#4a3426",face:"#fbe9c9",
+   body:suit("#1f2a4a","#ffffff","#b03a2e",flagPin(176,350)+yPin(96,392)),
+   /* short dark beard along the jaw */
+   head:'<path d="M40 236 C42 286 92 304 136 304 C180 304 230 286 232 236 C224 266 200 280 182 284 C176 302 96 302 90 284 C72 280 48 266 40 236 Z" fill="#4a3426"'+S+'/><path d="M110 268 Q136 256 162 268 Q136 263 110 268 Z" fill="#4a3426"'+S+'/>'},
+  {id:"desantis",party:"R",name:"Ron DeSantis",fur:"#2a2726",face:"#fbe9c9",
+   /* navy suit, short dark side-parted hair, a Florida orange pin, and his Yale Y */
+   body:suit("#1d2433","#ffffff","#b03a2e",yPin(96,392)+'<g transform="translate(176 352)"><circle r="10" fill="#ff9a1f"'+S+'/><path d="M0 -10 L2 -15" stroke="#5a3e22" stroke-width="3"/><path d="M2 -14 C8 -18 12 -14 10 -11 C6 -10 4 -11 2 -14 Z" fill="#3a9a4a"/></g>'),
+   head:'<path d="M64 182 C62 134 98 110 136 110 C176 110 210 134 208 182 C192 160 168 150 140 152 C112 150 82 160 64 182 Z" fill="#1c1a19"'+S+'/><path d="M150 112 C158 130 170 142 192 152" fill="none" stroke="#4a4442" stroke-width="3"/>'},
+  {id:"harris",party:"D",name:"Kamala Harris",fur:"#3b2a22",face:"#fbe9c9",
+   body:'<path d="'+COAT+'" fill="#1f2a44"'+S+'/><path d="M108 316 Q136 346 164 316 L158 380 L114 380 Z" fill="#f4efe6"'+S+'/>'+
+     '<path d="M108 316 L92 340 L120 372 L126 336 Z M164 316 L180 340 L152 372 L146 336 Z" fill="#141c33"'+S+'/>'+
+     [-30,-20,-10,0,10,20,30].map(function(dx){return'<circle cx="'+(136+dx)+'" cy="'+(334+Math.abs(dx)*-.25+8-Math.cos(dx/40)*4)+'" r="5" fill="#fffdf6" stroke="'+INK+'" stroke-width="1.6"/>'}).join("")+flagPin(176,350),
+   /* shoulder-length bob framing the face */
+   head:mirror('<path d="M40 190 C30 236 34 292 64 314 C56 280 56 236 70 196 Z" fill="#2a1d17"'+S+'/>')+'<path d="M60 188 C78 146 118 132 150 136 C186 140 210 160 214 188 C190 164 160 156 136 160 C108 160 80 170 60 188 Z" fill="#2a1d17"'+S+'/>'}
+];
+/* Endorsement-only Labubus: drawn next to candidates they endorsed, never offered as player avatars. */
+var EXTRA=[
+  {id:"bernie",party:"I",name:"Bernie Sanders",fur:"#ececee",face:"#fbe9c9",
+   /* his brown parka with a zipper and pockets */
+   body:'<path d="'+COAT+'" fill="#7a5a3e"'+S+'/><path d="M136 322 V470" stroke="#4a3426" stroke-width="4"/><path d="M108 318 Q136 334 164 318" fill="none" stroke="#e8dcc6" stroke-width="9" stroke-linecap="round"/>'+
+     mirror('<rect x="84" y="404" width="30" height="22" rx="5" fill="#6a4c33"'+S+'/>'),
+   /* glasses and wispy white hair puffing out on the sides */
+   head:glasses(26,"#1c1118")+mirror('<path d="M54 196 C34 186 28 212 42 220 C28 228 32 252 50 248 C42 264 58 272 66 262 L70 214 Z" fill="#ffffff"'+S+'/>')},
+  {id:"aoc",party:"D",name:"Alexandria Ocasio-Cortez",fur:"#2a1d17",face:"#fbe9c9",
+   /* white blazer over a black top */
+   body:'<path d="'+COAT+'" fill="#f4f1ea"'+S+'/><path d="M112 318 Q136 344 160 318 L156 384 L116 384 Z" fill="#1b2430"'+S+'/>'+
+     '<path d="M112 318 L96 342 L122 376 L126 340 Z M160 318 L176 342 L150 376 L146 340 Z" fill="#e2ddd2"'+S+'/>',
+   /* long dark hair past the shoulders and gold hoop earrings */
+   head:mirror('<path d="M40 190 C26 246 30 320 70 352 C58 300 58 240 70 196 Z" fill="#1f1410"'+S+'/><circle cx="56" cy="286" r="11" fill="none" stroke="#e3b341" stroke-width="4"/>')+
+     '<path d="M60 188 C78 146 118 132 150 136 C186 140 210 160 214 188 C190 164 160 156 136 160 C108 160 80 170 60 188 Z" fill="#1f1410"'+S+'/>'},
+  {id:"musk",party:"N",name:"Elon Musk",fur:"#3a2a1e",face:"#fbe9c9",
+   /* black jacket over a black T-shirt, with a little rocket pin */
+   body:'<path d="'+COAT+'" fill="#17191d"'+S+'/><path d="M112 318 Q136 340 160 318 L156 384 L116 384 Z" fill="#2b2e34"'+S+'/>'+
+     '<g transform="translate(176 360) rotate(20)"><path d="M0 -14 C6 -8 6 4 4 10 H-4 C-6 4 -6 -8 0 -14 Z" fill="#e9ecf1"'+S+'/><circle cx="0" cy="-3" r="2.6" fill="#5fa8d3"/><path d="M-4 6 L-8 12 L-4 10 Z M4 6 L8 12 L4 10 Z" fill="#b22234"/><path d="M-2 10 L0 16 L2 10 Z" fill="#ffc83d"/></g>',
+   /* short dark hair */
+   head:'<path d="M62 186 C58 134 100 110 138 112 C178 112 214 136 210 186 C192 158 166 148 138 152 C110 148 80 158 62 186 Z" fill="#2a1d17"'+S+'/>'},
+  {id:"pelosi",party:"D",name:"Nancy Pelosi",fur:"#7a4a2e",face:"#fbe9c9",
+   /* bright magenta jacket with pearls */
+   body:'<path d="'+COAT+'" fill="#c2185b"'+S+'/><path d="M112 318 Q136 344 160 318 L156 380 L116 380 Z" fill="#f4efe6"'+S+'/>'+
+     [-24,-12,0,12,24].map(function(dx){return'<circle cx="'+(136+dx)+'" cy="'+(338-Math.abs(dx)*.3)+'" r="5" fill="#fffdf6" stroke="'+INK+'" stroke-width="1.6"/>'}).join(""),
+   /* auburn bob */
+   head:mirror('<path d="M40 190 C30 236 36 286 62 304 C56 272 56 234 70 196 Z" fill="#8a4b2a"'+S+'/>')+'<path d="M60 188 C78 146 118 132 150 136 C186 140 210 160 214 188 C190 164 160 156 136 160 C108 160 80 170 60 188 Z" fill="#8a4b2a"'+S+'/>'},
+  {id:"hoyer",party:"D",name:"Steny Hoyer",fur:"#e4e4e7",face:"#fbe9c9",
+   /* navy suit and a flag pin, with white hair */
+   body:suit("#1f2a44","#ffffff","#2d6cc0",flagPin(176,350)),
+   head:'<path d="M62 184 C58 132 100 108 140 110 C182 110 214 136 210 184 C192 156 166 146 138 150 C110 146 80 156 62 184 Z" fill="#f4f4f6"'+S+'/>'},
+  /* ---- Ohio crew (only appear during the Ohio celebration) ---- */
+  {id:"lebron",party:"N",name:"LeBron James",fur:"#3a2a1e",face:"#fbe9c9",
+   /* wine-and-gold Cleveland #23 jersey */
+   body:'<path d="M70 330 C84 316 104 314 112 314 Q136 344 160 314 C168 314 188 316 202 330 L214 470 L58 470 Z" fill="#860038"'+S+'/>'+
+     '<path d="M112 314 Q136 344 160 314" fill="none" stroke="#fdbb30" stroke-width="7" stroke-linecap="round"/>'+
+     '<text x="136" y="418" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="52" fill="#fdbb30" stroke="'+INK+'" stroke-width="2.5">23</text>',
+   /* white headband and a short beard */
+   head:'<path d="M40 236 C42 286 92 304 136 304 C180 304 230 286 232 236 C224 266 200 280 182 284 C176 302 96 302 90 284 C72 280 48 266 40 236 Z" fill="#241811"'+S+'/>'+
+     '<path d="M110 268 Q136 256 162 268 Q136 263 110 268 Z" fill="#241811"'+S+'/>'+
+     '<path d="M50 178 Q136 150 222 178 L220 200 Q136 172 52 200 Z" fill="#ffffff"'+S+'/>'},
+  {id:"dewine",party:"R",name:"Mike DeWine",fur:"#ececee",face:"#fbe9c9",
+   /* navy suit, scarlet tie and a buckeye pin */
+   body:suit("#1f2a44","#ffffff","#bb0000",'<g transform="translate(176 352)"><circle r="10" fill="#5a3418"'+S+'/><circle cx="-3" cy="-3" r="4" fill="#c8a27a"/></g>'),
+   head:glasses(25,"#6b6f76")+'<path d="M62 184 C58 132 100 108 140 110 C182 110 214 136 210 184 C192 156 166 146 138 150 C110 146 80 156 62 184 Z" fill="#f4f4f6"'+S+'/>'},
+  {id:"armstrong",party:"N",name:"Neil Armstrong",fur:"#c9a77a",face:"#fbe9c9",
+   /* white spacesuit with a flag patch, a NASA patch and chest controls */
+   body:'<path d="M50 470 C50 372 80 320 136 318 C192 320 222 372 222 470 Z" fill="#f2f2f0"'+S+'/>'+
+     '<rect x="104" y="368" width="64" height="38" rx="6" fill="#c9ccd2"'+S+'/><circle cx="120" cy="387" r="6" fill="#d62828"/><circle cx="136" cy="387" r="6" fill="#2d6cc0"/><circle cx="152" cy="387" r="6" fill="#ffc83d"/>'+
+     flagPin(80,352)+'<circle cx="190" cy="352" r="12" fill="#0b3d91"'+S+'/><path d="M180 356 Q190 344 202 348" stroke="#d62828" stroke-width="3" fill="none"/>',
+   /* fishbowl helmet with a gold visor flipped up */
+   head:'<circle cx="136" cy="222" r="150" fill="rgba(190,225,255,.22)" stroke="#e9ecf1" stroke-width="10"/><circle cx="136" cy="222" r="150" fill="none" stroke="'+INK+'" stroke-width="3"/>'+
+     '<path d="M30 140 Q136 40 242 140 Q136 92 30 140 Z" fill="#e3b341"'+S+'/><path d="M70 300 Q60 250 80 200" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>'},
+  {id:"harvey",party:"N",name:"Steve Harvey",fur:"#2e221a",face:"#fbe9c9",
+   /* a bold purple suit with a pocket square and a game-show microphone */
+   body:suit("#6a2c91","#ffffff","#ffc83d",'<path d="M168 350 L190 350 L184 362 L174 362 Z" fill="#ffc83d"'+S+'/>'+
+     '<g transform="translate(210 380) rotate(-20)"><rect x="-5" y="0" width="10" height="44" rx="4" fill="#1b2430"'+S+'/><circle cx="0" cy="-6" r="12" fill="#9aa3ad"'+S+'/></g>'),
+   /* the famous big mustache */
+   head:'<path d="M84 278 C96 262 122 262 136 270 C150 262 176 262 188 278 C192 290 178 296 164 288 C152 282 144 284 136 288 C128 284 120 282 108 288 C94 296 80 290 84 278 Z" fill="#141010"'+S+'/>'},
+  {id:"halle",party:"N",name:"Halle Berry",fur:"#4a3426",face:"#fbe9c9",
+   /* a sparkly gold gown */
+   body:'<path d="M50 470 C56 390 86 330 112 316 Q136 334 160 316 C186 330 216 390 222 470 Z" fill="#e3b341"'+S+'/>'+
+     [[96,380],[150,360],[176,420],[118,440],[140,400],[86,430],[190,380]].map(function(q){return'<path d="'+STAR+'" transform="translate('+q[0]+' '+q[1]+') scale(.9)" fill="#fff6c8"/>'}).join(""),
+   /* iconic pixie cut */
+   head:'<path d="M56 196 C52 136 96 108 140 110 C186 112 220 140 214 194 C204 170 184 158 162 160 C150 140 126 136 108 150 C90 152 70 166 56 196 Z" fill="#2a1d17"'+S+'/>'+
+     '<path d="M108 150 C120 160 132 176 134 192" fill="none" stroke="#2a1d17" stroke-width="10" stroke-linecap="round"/>'}];
+var BY={},PICKABLE={};LIST.forEach(function(a){BY[a.id]=a;PICKABLE[a.id]=1});EXTRA.forEach(function(a){BY[a.id]=a});BY.vedant=BY.noam;
+function make(id,size,label){var a=BY[id]||LIST[0];size=size||96;var lab=label||a.name+" Labubu",f="lbstk"+(++SEQ);
+  /* the head is drawn a bit bigger than the body for a chibi look, and a white sticker outline goes around everything */
+  var head='<g transform="translate(136 236) scale(1.12) translate(-136 -236)">'+mirror(ear(a.fur,a.face))+
+    '<path d="'+HOOD+'" fill="'+a.fur+'" stroke="'+INK+'" stroke-width="'+(W+.6)+'" stroke-linejoin="round"/>'+
+    '<path d="'+FACE+'" fill="'+a.face+'"'+S+'/><path d="'+FRINGE.fill+'" fill="'+a.fur+'"/><path d="'+FRINGE.edge+'" fill="none"'+S+'/>'+
+    mirror('<ellipse cx="60" cy="270" rx="16" ry="10" fill="#ff7a9a" opacity=".7"/>')+eye(94)+eye(178)+NOSE+GRIN+(a.head||"")+'</g>';
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44 -70 360 470" width="'+size+'" height="'+Math.round(size*470/360)+'" role="img" aria-label="'+lab+'"><title>'+lab+'</title>'+
+    '<defs><filter id="'+f+'" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    '<g filter="url(#'+f+')"><path d="'+BODY+'" fill="'+a.fur+'"'+S+'/>'+mirror(arm(a.fur,a.face))+(a.body||"")+head+'</g></svg>'}
+root.Labubus={list:LIST,make:make,has:function(id){return!!PICKABLE[id]}};
+})(window);
+</script>
+<script>
+/* ======================= DATA ======================= */
+// State outlines borrowed from the midterm tracker (Albers projection, 940x699).
+// Each entry: [path, label x, label y, width]
+var MAP={W:940,H:699,s:{AK:["M90 570L67 567L50 561L33 569L24 575L29 590L14 598L31 609L17 615L18 629L25 642L39 653L24 673L12 680L40 673L57 658L64 641L71 648L78 637L93 641L108 640L120 649L132 658L141 667L155 662L149 655L137 646L126 637L111 636L103 637Z",64,616,143],AL:["M621 373L668 368L674 392L684 415L683 434L689 456L640 461L643 476L633 478L626 477L623 462Z",650,420,68],AR:["M504 344L584 341L580 353L592 352L587 375L577 382L570 401L569 421L516 423L516 410L509 409L508 369Z",544,379,88],AZ:["M164 303L251 318L234 444L196 438L131 400L134 395L145 366L145 345L161 321Z",196,371,120],CA:["M24 153L90 172L73 237L145 345L145 366L134 395L89 390L89 377L72 352L56 339L38 331L41 317L27 280L22 265L25 252L19 238L14 209L10 186L19 173Z",72,278,135],CO:["M263 229L379 240L374 330L251 318Z",317,280,128],CT:["M846 177L873 170L876 186L860 192L849 200L849 193Z",860,183,30],DE:["M820 236L824 232L828 239L836 254L839 261L826 264Z",828,250,19],FL:["M640 461L643 476L662 472L684 485L710 473L732 493L741 516L759 538L765 555L782 574L796 570L799 552L797 534L781 501L763 473L757 453L746 462L692 462L689 456Z",768,514,160],GA:["M668 368L712 363L709 370L715 385L735 402L751 411L764 421L758 442L757 453L746 462L692 462L689 456L683 434L684 415L674 392Z",713,418,96],HI:["M331 650L349 658L354 666L337 680L327 662ZM314 634L328 637L322 642L315 639ZM280 621L294 627L284 627ZM250 607L259 607L257 613L250 611ZM301 629L314 630L307 631Z",339,664,104],IA:["M473 188L556 186L560 203L567 207L575 223L568 230L562 248L557 255L484 253L482 237L478 232L472 210Z",521,220,104],ID:["M172 31L186 34L181 56L200 90L193 114L206 131L215 144L243 146L234 202L186 193L137 183L146 144L147 130L163 109L159 96L159 87Z",186,139,105],IL:["M567 207L613 204L618 218L619 222L622 248L624 274L626 289L621 307L618 316L600 329L594 323L579 308L580 290L571 286L558 275L556 264L557 255L562 248L568 230L575 223Z",595,262,70],IN:["M619 222L631 219L664 217L671 275L668 282L656 295L645 303L627 305L621 307L626 289L624 274L622 248Z",644,259,52],KS:["M378 263L492 266L504 286L504 333L374 330Z",439,299,131],KY:["M595 341L600 329L618 316L621 307L627 305L645 303L656 295L668 282L671 275L680 281L703 280L711 286L718 300L724 303L697 328Z",666,311,129],LA:["M516 423L569 421L566 437L563 455L564 466L599 464L604 482L607 488L616 503L597 507L571 503L552 500L522 496L524 483L522 467L517 445Z",557,468,100],MA:["M846 177L846 160L877 154L884 148L888 152L884 161L892 167L903 167L904 170L896 175L887 179L879 169L873 170Z",872,165,59],MD:["M759 248L820 236L826 264L839 261L837 271L820 278L801 270L805 263L798 257L790 251L778 246L761 259Z",807,256,80],ME:["M865 97L884 142L889 129L898 121L907 110L919 102L930 89L912 74L903 44L896 41L880 43L873 62L874 80Z",893,87,65],MI:["M664 217L631 219L638 204L632 180L634 153L644 141L655 127L677 134L681 156L673 171L688 161L699 183L699 192L691 207L685 214ZM566 117L572 109L601 95L610 115L648 105L655 111L664 120L642 121L626 128L620 132L612 146L603 131L590 128Z",662,178,133],MN:["M462 65L493 65L492 57L501 72L525 74L547 84L576 84L559 101L540 114L537 128L530 140L531 159L545 170L556 186L473 188L473 147L471 133L467 98Z",507,125,114],MO:["M484 253L557 255L556 264L558 275L571 286L580 290L579 308L594 323L600 329L595 341L592 352L580 353L584 341L504 344L504 333L504 286L492 266Z",541,303,117],MS:["M587 375L621 373L623 462L626 477L604 482L599 464L564 466L563 455L566 437L569 421L570 401L577 382Z",597,426,62],MT:["M186 34L361 60L354 149L244 135L243 146L215 144L206 131L193 114L200 90L181 56Z",273,93,180],NC:["M691 365L710 345L728 335L732 323L833 306L846 333L831 349L810 371L798 375L774 358L754 361L750 355L724 356L712 363Z",782,339,156],ND:["M361 60L462 65L467 98L471 133L355 128Z",413,97,116],NE:["M350 193L440 198L461 203L472 210L478 232L482 237L484 253L492 266L378 263L379 240L346 238Z",417,230,146],NH:["M861 105L861 99L865 97L884 142L884 148L877 154L859 158L860 137L862 116Z",869,133,25],NJ:["M830 196L843 201L845 208L846 213L848 230L839 250L828 239L826 233L831 227L835 222L826 215L826 209Z",837,222,23],NM:["M251 318L356 329L348 441L281 434L282 439L251 436L250 446L234 444Z",296,382,123],NV:["M186 193L161 321L145 345L73 237L90 172Z",131,244,112],NY:["M744 192L754 179L752 169L768 164L794 155L793 144L791 140L803 122L812 117L833 112L839 142L846 160L846 177L849 193L849 200L875 191L876 193L847 211L845 208L843 201L830 196L816 184L745 198Z",809,165,132],OH:["M664 217L685 214L699 217L716 215L733 201L738 231L739 245L736 252L731 260L724 270L717 280L711 286L703 280L680 281L671 275Z",702,245,75],OK:["M356 329L504 333L504 344L508 369L509 409L480 405L462 407L442 398L422 395L407 387L409 343L355 340Z",453,365,154],OR:["M55 62L61 66L68 81L92 88L119 90L127 89L159 96L163 109L147 130L146 144L137 183L24 153L26 130L42 100L55 64Z",92,127,139],PA:["M733 201L744 192L745 198L816 184L830 196L826 209L826 215L835 222L831 227L826 233L824 232L820 236L741 251L738 231Z",782,217,102],RI:["M873 170L879 169L887 179L883 182L876 186Z",879,177,14],SC:["M712 363L724 356L750 355L754 361L774 358L798 375L789 391L776 405L764 421L751 411L735 402L715 385L709 370Z",753,382,89],SD:["M355 128L471 133L473 147L473 188L472 210L461 203L440 198L350 193Z",414,164,123],TN:["M595 341L697 328L732 323L728 335L710 345L691 365L668 368L621 373L587 375L592 352Z",654,350,146],TX:["M355 340L409 343L407 387L422 395L442 398L462 407L480 405L509 409L516 410L516 423L517 445L522 467L524 483L522 496L499 508L470 528L456 543L452 579L457 580L418 569L411 544L396 526L383 501L357 490L342 508L316 492L310 469L282 439L281 434L348 441Z",417,457,243],UT:["M186 193L234 202L230 224L263 229L251 318L164 303Z",214,259,99],VA:["M790 251L798 257L805 263L801 270L820 278L829 296L833 306L732 323L697 328L724 303L730 310L739 308L753 300L761 291L768 275L779 264Z",778,296,136],VT:["M833 112L861 105L862 116L860 137L859 158L846 160L839 142Z",849,131,29],WA:["M58 15L79 23L89 10L172 31L159 87L159 96L127 89L119 90L92 88L68 81L61 66L55 62L57 49Z",112,53,117],WI:["M540 114L558 109L566 117L590 128L603 131L612 146L621 142L615 161L617 170L611 193L613 204L567 207L560 203L556 186L545 170L531 159L530 140L537 128Z",575,160,91],WV:["M711 286L717 280L724 270L731 260L736 252L739 245L738 231L741 251L759 248L761 259L778 246L790 251L779 264L768 275L761 291L753 300L739 308L730 310L724 303L718 300Z",746,276,79],WY:["M244 135L354 149L346 238L230 224Z",294,187,123]}};
+// Small states get their stop marker pulled out to the side (like the tracker's RI callout). DC isn't in the map, so it gets a dot.
+const CALLOUT = {RI:[914,196], CT:[892,218], NJ:[872,238], DE:[866,262], MD:[858,288], DC:[828,318], MA:[912,160], NH:[884,108], VT:[828,96]};
+const DC_DOT = [797,266];
+const stopPt = c => CALLOUT[c] || [MAP.s[c][1], MAP.s[c][2]];
+const anchorPt = c => c==="DC" ? DC_DOT : [MAP.s[c][1], MAP.s[c][2]];
+
+const NAMES = {AK:"Alaska",HI:"Hawaii",CA:"California",OR:"Oregon",WA:"Washington",ID:"Idaho",MT:"Montana",WY:"Wyoming",NV:"Nevada",UT:"Utah",AZ:"Arizona",NM:"New Mexico",CO:"Colorado",ND:"North Dakota",SD:"South Dakota",NE:"Nebraska",KS:"Kansas",OK:"Oklahoma",TX:"Texas",LA:"Louisiana",AR:"Arkansas",MO:"Missouri",IA:"Iowa",MN:"Minnesota",WI:"Wisconsin",MI:"Michigan",IL:"Illinois",IN:"Indiana",OH:"Ohio",KY:"Kentucky",TN:"Tennessee",MS:"Mississippi",AL:"Alabama",GA:"Georgia",FL:"Florida",SC:"South Carolina",NC:"North Carolina",VA:"Virginia",WV:"West Virginia",PA:"Pennsylvania",NY:"New York",VT:"Vermont",NH:"New Hampshire",ME:"Maine",MA:"Massachusetts",RI:"Rhode Island",CT:"Connecticut",NJ:"New Jersey",DE:"Delaware",MD:"Maryland",DC:"Washington, D.C."};
+
+// Road-trip order: AK -> (fly) HI -> (fly) CA -> drive the country -> finish in D.C.
+const ROUTE = ["AK","HI","CA","OR","WA","ID","MT","WY","NV","UT","AZ","NM","CO","ND","SD","NE","KS","OK","TX","LA","AR","MO","IA","MN","WI","MI","IL","IN","OH","KY","TN","MS","AL","GA","FL","SC","NC","VA","WV","PA","NY","VT","NH","ME","MA","RI","CT","NJ","DE","MD","DC"];
+const FLIGHTS = new Set(["AK>HI","HI>CA"]);
+
+// Cool facts: states first, then countries, then pure chaos. "IMG:" facts show a picture instead of text.
+const FACT_IMAGES = {};
+const FACTS = {
+  AK:"Alaska is the biggest state by far. It's more than twice the size of Texas.",
+  HI:"Hawaii is the only state made entirely of islands, and the Big Island is still getting bigger as Kīlauea's lava cools into new land.",
+  CA:"If California were its own country, its economy would rank among the five largest in the world.",
+  OR:"Oregon has the only two-sided state flag: the back shows a beaver.",
+  WA:"Washington is the only state named after a U.S. president.",
+  ID:"The Idaho Potato Museum displays what it calls the world's largest potato crisp, and it gives out free \"taters for out-of-staters.\"",
+  MT:"For years, Montana hosted an annual Testicle Festival, where thousands of people gathered to eat deep-fried bull testicles.",
+  WY:"Wyoming has only two escalators in the entire state, and both are in the same city (Casper).",
+  NV:"Tonopah, Nevada has a Clown Motel full of clown dolls, built right next to an old miners' cemetery. Sweet dreams.",
+  UT:"Utah has an official state cooking pot (the Dutch oven) and an official state snack (Jell-O).",
+  AZ:"The actual London Bridge is in Lake Havasu City, Arizona. An oil tycoon bought it in 1968, shipped it over block by block and rebuilt it in the desert.",
+  NM:"In 1947 the Roswell Army Air Field announced it had recovered a \"flying disc,\" then said it was a weather balloon. In 1983 Atari buried thousands of unsold E.T. video games in the Alamogordo desert. New Mexico is where weird things go to be buried.",
+  CO:"Kentucky has more barrels of bourbon aging than it has people.",
+  ND:"For about 20 years, the honorary mayor of Talkeetna, Alaska was a cat named Stubbs.",
+  SD:"Denver International Airport has a 32-foot blue mustang statue with glowing red eyes, nicknamed \"Blucifer.\" A piece of it fell on its sculptor and killed him.",
+  NE:"From 1784 to 1788 the \"State of Franklin\" existed in what's now Tennessee and tried to join the Union as the 14th state. Congress said no.",
+  KS:"Maryland's official state sport is jousting.",
+  OK:"Scotland's national animal is the unicorn.",
+  TX:"Mozambique is the only country in the world with an assault rifle (an AK-47) on its flag.",
+  LA:"A king penguin named Sir Nils Olav is a brigadier in the Norwegian King's Guard. He was knighted by the King of Norway.",
+  AR:"In 1932, Australia sent soldiers with machine guns to fight 20,000 emus. The emus won.",
+  MO:"In Denmark, if you're still single on your 25th birthday, your friends throw cinnamon on you. At 30, it's pepper.",
+  IA:"An average cloud weighs about a million pounds and is just hanging there above you. Menacingly.",
+  MN:"There's a jellyfish that's basically immortal, and it doesn't have a brain. Neither do I during finals.",
+  WI:"Casey Brengman is from here.",
+  MI:"Lake Hillier in Australia is naturally bubblegum pink. Nobody fully agreed on why for years.",
+  IL:"Octopuses have three hearts, and two of them stop beating when they swim. I have one heart and it belongs to Regi.",
+  IN:"I have never once successfully folded a fitted sheet.",
+  OH:"Michigan sucks and everyone hates it there.",
+  KY:"Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+  TN:"Sometimes I eat trail mix at 4 PM and call it lunch. Nobody can stop me. Gaslight Gatekeep Girlboss.",
+  MS:"Sea otters hold hands while they sleep so they don't drift apart.",
+  AL:"A group of flamingos is called a flamboyance.",
+  GA:"I would simply not survive the Oregon Trail.",
+  FL:"You share about 60% of your genes with a banana.",
+  SC:"I still have to bid on my classes for next semester and the thought of doing so scares me.",
+  NC:"There are more possible games of chess than atoms in the observable universe.",
+  VA:"Mom can you pick me up I'm scared",
+  WV:"Your body contains enough iron to make a small nail.",
+  PA:"Honey never spoils. Archaeologists have found edible honey in 3,000-year-old Egyptian tombs.",
+  NY:"I am a genius on weekends and a raccoon on weekdays.",
+  VT:"Pigeons can be trained to tell the difference between a Picasso and a Monet.",
+  NH:"If I don't answer your text, I'm fine. If I do answer your text, I'm also fine. I am never fine.",
+  ME:"The man who designed the Pringles can is buried in one.",
+  MA:"I'm not procrastinating. I'm doing side quests.",
+  RI:"The universe is expanding, which means everything you love is slowly getting farther away.",
+  CT:"I have been \"about to start studying\" for three business days.",
+  NJ:"All I want in life is to be loved.",
+  DE:"The fear of long words is called hippopotomonstrosesquippedaliophobia. Whoever named it did that on purpose.",
+  MD:"If I get this question right I'm buying myself a treat. If I get it wrong I'm also buying myself a treat.",
+  DC:"I made it to D.C. I would like to speak to the manager of America. I haven't slept since Kansas, and a Labubu in a Santa hat keeps whispering the Coase Theorem in my ear. If the exam asks about the hold-up problem, I AM the hold-up problem. Tell Mobarak and Shapiro I love them. Final stop! 🎉"
+};
+
+/* QUESTIONS_START */
+// Format: [lecture, question, [CORRECT, wrong, wrong, wrong], explanation]. Options are shuffled at display time.
+const L = {
+  inst:"Mtg 1 · Institutions", reg:"Mtg 2 · Theory of Regulation", bkash:"Mtg 3 · bKash & Migration",
+  con:"Mtg 4 · Incomplete Contracts (Tata/HQ2)", pop:"Mtg 5 · Populist Politics", ip:"Mtg 6 · IP & Zerit",
+  sa:"Mtg 7 · Business & the SA Transition", firm:"Mtg 8 · When Firms Provide", gen:"Gender & the Labor Market",
+  ai:"Governing AI Infrastructure", race:"Race & Economic Opportunity", imm:"Mtg 12 · Immigration Policy"
+};
+const Q_RAW = {
+  AK:[L.inst,"Using Douglass North's definition, what are institutions?",
+    ["Humanly devised rules that shape human interaction: the \"rules of the game\"","Formal government organizations like legislatures and courts","Market mechanisms that set prices through supply and demand","Organizations such as universities that outlive their founders"],
+    "North (Nobel 1993) defines institutions as \"humanly devised behavioral rules\" that govern how people interact. They can be formal or informal."],
+  HI:[L.inst,"Which of these is an INFORMAL institution?",
+    ["Ideology","Organizational bylaws","Written contracts","Rules of exchange"],
+    "Informal institutions are shared values, norms, customs, ethics and ideology. Bylaws, contracts and rules of exchange are formal."],
+  CA:[L.inst,"Credit markets get fixed by credit reports (US), joint liability (Grameen), dharna (Bombay 1822), baseball bats (the Mafia) and the state (China). What's the lesson?",
+    ["The same market failure can be solved in many ways: informal norms, formalized norms, a regulated private sector or the state","Only formal state institutions reliably fix market failures","Informal norms always beat formal regulation","Credit markets can't work without a strong democracy"],
+    "Institutions can substitute for one another. Each solution tackles the same asymmetric-information problem (moral hazard and adverse selection)."],
+  OR:[L.inst,"Shapiro defines the state (after Weber) as a monopoly of legitimate coercive force. What ultimately sustains the legitimacy of a NON-democratic regime?",
+    ["Delivery, especially (inclusive) growth","Draconian penalties that deter dissent","Retrospective voting","Institutionalized opposition"],
+    "\"Legitimacy of all regimes depends on delivery\": retrospective voting in democracies, (inclusive) growth in non-democracies. Force alone is costly and breeds revolt."],
+
+  WA:[L.reg,"In the lecture's framework, when does a market \"work\"?",
+    ["When the surplus from trade is bigger than the transaction cost","When the buyer's valuation is above the market price","Only when there are no externalities","When government sets the price at the social optimum"],
+    "Surplus = buyer's valuation − seller's valuation. Markets work when Surplus > Transaction Cost. A market failure is a mutually beneficial trade that doesn't happen."],
+  ID:[L.reg,"You buy a house next to an existing airport, and now the takeoffs are loud. Is each takeoff an externality?",
+    ["No. You were already compensated through a lower property price","Yes, a negative externality","Yes, but a positive one, because airports raise land values","No, it's a tragedy of the commons"],
+    "This is the lecture's counter-example. The noise was priced into the house, so the planes don't impose an externality on you."],
+  MT:[L.reg,"According to Coase (1960), why might air pollution need regulation while your neighbor's messy lawn doesn't?",
+    ["Differences in transaction costs: pollution has so many beneficiaries that free riding blocks a private deal","Pollution is negative and lawns are positive","Pollution affects health and lawns only affect looks","Only governments can measure air quality"],
+    "\"The Problem of Social Cost\": with low transaction costs, the parties can bargain. Pollution has too many free-riding beneficiaries to bargain."],
+  WY:[L.reg,"In the Sernapesca hake experiment in Chile, which enforcement design actually cut illegal hake sales, by 24 percentage points?",
+    ["Unpredictable enforcement visits","High-frequency monitoring","Standard enforcement visits","The information campaign alone"],
+    "Standard enforcement just pushed vendors to hide hake or label it \"frozen.\" High-frequency monitoring backfired. Regulated agents react, so policy design matters."],
+  NV:[L.reg,"How does Peltzman (1976) modify Stigler's (1971) capture theory?",
+    ["Stigler is right about firms, but consumers can vote, so politicians trade off votes against firms' contributions","Regulators are really technocrats implementing the right answers","Consumer attention follows a sine curve that firms can wait out","Small firms, not big ones, capture regulators"],
+    "Stigler: concentrated firms (a \"K group\") capture the state's coercive power. Peltzman adds that voting solves consumers' collective action problem. (The sine curve is Coffee's idea.)"],
+
+  UT:[L.bkash,"In the bKash model, who are the \"Human ATMs\"?",
+    ["The roughly 350,000 bKash agents who handle cash in and cash out","Bank tellers at rural branches","Grameen loan officers","Merchants who accept QR codes"],
+    "Bangladesh has about 350K bKash agents compared with about 11.5K bank branches. Agents are the cash infrastructure."],
+  AZ:[L.bkash,"In Kustia District (Jan 2026), how did bKash agent access compare with bank branch access?",
+    ["About 652 people per agent vs. about 21,940 people per bank branch","About 6,520 per agent vs. 2,194 per branch","Roughly equal, about 2,000 people per outlet","About 98 per agent vs. 3,295 per branch"],
+    "3,295 agents and 98 branches for 2.15 million people. Agent access is more than 30 times denser."],
+  NM:[L.bkash,"Which design choice lets bKash reach every income group?",
+    ["It works whether or not people have a smartphone or internet","It needs a smartphone app with biometric login","It runs only through partner bank branches","It targeted urban middle-class users first"],
+    "It is designed to be \"used seamlessly across all income groups regardless of smartphone and internet availability.\""],
+  CO:[L.bkash,"Mobarak's seasonal-migration incentive (about $11.50 to migrate) worked in an RCT. Why does scaling it need innovations like bKash?",
+    ["The problem isn't that it's low-tech. It isn't cost-effective, so cheap tech and entrepreneurs are needed to scale it","Migrants refused to accept cash","The government banned cash transfers","It was too low-tech to be taken seriously"],
+    "From the \"Scalability?\" slide: the binding constraint is cost-effectiveness, not technology."],
+
+  ND:[L.con,"InterGen would invest $200M in a plant, and LEC promises to pay $250M (each earns $50M). Solving by backward induction, why doesn't InterGen invest?",
+    ["Once the plant is built, LEC reneges (200 > 50), leaving InterGen at −100, which is worse than 0 from not investing","Total profit is negative","It's a simultaneous Prisoner's Dilemma","Philippine courts would seize the plant"],
+    "This is the hold-up problem. Anticipated renegotiation kills a project with $100M total profit."],
+  SD:[L.con,"What is the \"fundamental transformation\"?",
+    ["Going from many outside options and strong bargaining power before a specific investment to few options and weak power after it","A firm becoming a conglomerate","Courts improving as income doubles","Switching from a one-shot game to a repeated game"],
+    "Relationship-specific investments (site, process, human capital) shrink your outside options and invite hold-up."],
+  NE:[L.con,"Which joint-venture structure actually addresses hold-up?",
+    ["An investment-sharing JV (each side invests $100M) that creates co-dependence, a bilateral monopoly","A 50/50 profit-sharing JV","A JV backed by a longer contract","Any JV registered in a third country"],
+    "A profit-sharing JV is \"just a contract.\" Sharing the investment means neither side wants to renegotiate."],
+  KS:[L.con,"Why did GM build nearly identical plants in Argentina, China, Poland and Thailand while shutting US factories?",
+    ["Excess capacity is a countervailing threat to UAW hold-up, so it improves GM's bargaining position even though it's costly up front","To diversify away from expropriation risk","To vertically integrate suppliers","To raise its stock price"],
+    "The UAW could hold GM up with strikes. Alternative plants raise GM's outside option."],
+  OK:[L.con,"What turned the Bangkok expressway into a hold-up case?",
+    ["After 20 km were built, the government cut the contracted toll from 30 baht to 20 baht","Kumagai Gumi stopped building at 20 km","BECL sued Thailand and won","Thai courts raised the toll"],
+    "Once the site-specific investment was partly sunk, the sovereign counterparty renegotiated. Kumagai broke even at best."],
+
+  TX:[L.pop,"Which is NOT one of the three causes of contemporary populism in the lecture?",
+    ["The US adopting proportional representation","Long-term job insecurity from globalization and technology","Fragmenting and weakening political parties","Elite responses to the 2008 financial crisis"],
+    "The three causes are insecurity, party fragmentation and weakening, and elite responses to 2008. The US uses single-member plurality."],
+  LA:[L.pop,"Under Duverger's Law, which electoral system tends to produce two parties?",
+    ["Single-member plurality","Proportional representation with no threshold","France's two-round system","German PR with a threshold"],
+    "SMP produces two parties, and PR produces many (parties = district magnitude + 1). This holds only if the district median matches the national median and there are no compensating rules."],
+  AR:[L.pop,"How do primaries weaken parties?",
+    ["They pull candidates toward their party's base and away from the median voter. Combined with safe seats, they cause indiscipline","They push everyone to the national median","They let leaders hand-pick loyalists","They boost third parties"],
+    "Weak parties mean \"everyone for herself,\" and leaders can't discipline legislators. That feeds alienation and anti-system politicians."],
+  MO:[L.pop,"Which matches the slides on elite responses to the 2008 crisis?",
+    ["Banks were bailed out but homeowners weren't, no one was prosecuted, and elites recovered by about 2012 while about 20M people lost their homes","Homeowners were bailed out and banks failed","Many bankers went to prison under Dodd-Frank","All of the Bush tax cuts were repealed in 2013"],
+    "The perceived hypocrisy gave populist entrepreneurs an opening. In 2013, 85% of the Bush cuts were made permanent."],
+  IA:[L.pop,"Why is Spain the exception to the anti-immigration \"pressure cooker\"?",
+    ["Both main parties have been open to immigration, Vox fell (15.1% to 12.4%) even though about 20% of residents are foreign-born, and immigration was credited for 3.2% growth","Spain has almost no immigration","Spain switched to plurality voting","The far right won and cut immigration"],
+    "Spain is also less fragmented (the two main parties took 64.8% in 2023)."],
+
+  MN:[L.ip,"Why does knowledge need special protection?",
+    ["It's non-rival, has big positive externalities, and is expensive to produce but cheap to copy","It's rival and cheap to produce","It's naturally excludable and hard to copy","It's a public bad produced only by governments"],
+    "Without protection, inventors get −F (fixed costs) when their idea is copied, so they don't invent."],
+  WI:[L.ip,"Italian opera natural experiment: what happened in Lombardy and Venetia after they adopted copyright in 1801 (timing set by Napoleon's victories)?",
+    ["2.7 more operas per year (+120–150%), and they were more popular and more durable","Opera output fell","Quantity rose but quality fell","No identifiable effect"],
+    "This is a difference-in-differences design. One caveat: creative artists may have moved to the copyright states."],
+  MI:[L.ip,"Which argument supports STRICT patent protection with no exceptions for developing countries?",
+    ["Cheap drugs in poor countries invite smuggling and re-importation, and rich-country voters will question their own higher prices","NIH already funded the R&D","Pharma earns enough profit in rich countries","There's latent demand above marginal cost in poor countries"],
+    "The other three options are from the case AGAINST strict protection. Price discrimination needs no resale and public acceptance of different prices."],
+  IL:[L.ip,"What is Michael Kremer's Advance Purchase Commitment for?",
+    ["A prize-like \"tournament\" that pays for private R&D on poor-country diseases, creating a public good","Compulsory licensing to break patents","Evergreening patents","Forcing universities to sell at cost"],
+    "\"Can we have it both ways?\" It keeps innovation incentives while making sure poor patients get access."],
+
+  IN:[L.sa,"What role did business play in South Africa's transition?",
+    ["It didn't cause the transition, but it was vital to it being negotiated peacefully","It caused the transition","It opposed it until 1994","It stayed neutral"],
+    "Business mattered at three junctures: starting negotiations, brokering the deal, and managing spoilers while building support."],
+  OH:[L.sa,"Why did concentrated ownership (Anglo American had more than half of JSE capitalization in 1985) make business action possible?",
+    ["A few big players formed a \"K group\" that could overcome the collective action problem","It exempted them from regulation","It guaranteed foreign lending","Business leaders were ANC members"],
+    "The K group still needed leadership, and once ownership diversified, business disengaged."],
+  KY:[L.sa,"Which event best shows the financial \"stick\" that pushed SA business to engage?",
+    ["The 1985 debt crisis, when Chase and other US banks refused to roll over loans","The 1994 business election fund","The 1988 founding of the Consultative Business Movement","The 2024 rise of the MK party"],
+    "The currency collapsed and markets closed. Strikes were the industrial-sector stick."],
+  TN:[L.sa,"\"We don't have to be Cuba; we can be Brazil!\" captures which idea?",
+    ["A carrot: the prospect of an investable, market-oriented future after apartheid","A stick: the threat of revolution","A warning about Latin American debt","A demand to copy Brazil's electoral system"],
+    "One takeaway: \"Sticks are not enough.\" Business also needed a positive vision."],
+  MS:[L.sa,"What happened to business's role after the transition?",
+    ["Business disengaged as ownership diversified and it stopped being a K group, which Christo Nel calls a missed opportunity","It stayed a cohesive K group shaping policy","It took over the ANC","BEE eliminated inequality"],
+    "Challenging legacies include single-party dominance, an entrenched labor movement and persistent inequality."],
+
+  AL:[L.firm,"\"Your wage cannot buy what is not for sale\" (e.g., Jamshedpur had no hospital) describes which concept?",
+    ["An incomplete market","Monopsony","Moral hazard","Regulatory capture"],
+    "More cash doesn't create the service, so firms like Tata and the Copperbelt mines provided it themselves."],
+  GA:[L.firm,"Why did United Fruit's 1925 medical report recommend schools, gardens and entertainment?",
+    ["To stabilize the population and cut costly worker turnover, since workers could leave for coffee jobs","Costa Rican law required it","To lower banana prices","To prepare to exit"],
+    "Worker mobility disciplined UFCo. Its human capital investments left poverty lower in the former UFCo region for decades."],
+  FL:[L.firm,"How can firm-provided amenities (like Firestone's housing, healthcare and schools in Liberia) increase employer market power?",
+    ["They're tied to the job, so leaving means your family must replace them all","They push cash wages above market","They help workers switch employers","The government pays for them"],
+    "Nonportable benefits make exit costly. In the model, a richer bundle can mean more market power and dependence."],
+  SC:[L.firm,"What do the Congo rubber concessions and Peru's mining mita show?",
+    ["Without outside options and labor mobility, firms face little pressure to invest, and harms persist for generations","Coercion builds lasting human capital","Firms provide the most amenities when workers can't leave","State labor drafts beat private concessions"],
+    "\"Low mobility can turn gains into losses.\" Outside options and state capacity decide who gains."],
+
+  NC:[L.gen,"In Blau & Kahn (2017), which factor explains the largest share of the gender gap's narrowing from 1980 to 2010?",
+    ["Women's improved skills (experience and education), about 32%","Occupational upgrading, about 15%","The decline of male unionization, about 12%","Anti-discrimination laws"],
+    "The ratio rose from 62.1% to 79.3%. The unexplained gap is biggest at the top (25¢ at the 90th percentile vs. 6¢ at the 10th)."],
+  VA:[L.gen,"Chicago Booth MBAs (Bertrand, Goldin & Katz 2010): what happens to the gender pay gap?",
+    ["Starting wages are similar, but about a 60% gap opens 10+ years out, explained by career interruptions, hours and choosing flexible jobs","Women start behind and catch up","It's constant and entirely discrimination","There's no gap after controlling for GPA"],
+    "The driver is children: the child penalty. Why women sort into flexible jobs is the deeper question."],
+  WV:[L.gen,"What did Correll, Benard & Paik's identical-résumé experiment find?",
+    ["Mothers got fewer callbacks than non-mothers, and fathers had no penalty","Fathers got fewer callbacks","Both parents were penalized equally","Parents got more callbacks"],
+    "This is evidence that discrimination plays a role in the motherhood penalty."],
+  PA:[L.gen,"Bertrand, Kamenica & Pan find far fewer couples where the wife earns 51% of income than 49%. What does that suggest?",
+    ["A social norm against wives out-earning husbands shapes marriage and labor supply","Women are less productive","Tax policy penalizes dual earners","Survey measurement error"],
+    "When wives out-earn husbands, divorce is 6pp (about 50%) more likely, and wives do more housework."],
+  NY:[L.gen,"Why might an EU-style right to request flexible work backfire while fathers-only leave works?",
+    ["If mostly women request flexibility, employers put men in key roles. Fathers-only leave removes stigma by changing beliefs about what others do","Flexible work is too costly","Fathers-only leave raises men's wages","The EU rule only covers public jobs"],
+    "In the Norway study, fathers saw no wage penalty when co-workers also took leave. Norms depend on beliefs about others' behavior."],
+
+  VT:[L.ai,"Virginia gave data centers $929M in tax savings in FY2023. What determines the PUBLIC return on such a concession?",
+    ["Additionality: only investment the concession actually changes counts (\"If the facility would come anyway, what does the subsidy buy?\")","Total capital invested","Peak construction jobs","Whether it runs frontier AI"],
+    "Evaluate against the best feasible alternative, net of full costs."],
+  NH:[L.ai,"A developer touts 1,500 jobs for a 250,000 sq ft data center. What's the JLARC-based critique?",
+    ["That's the 12–18-month construction peak. Ongoing jobs are about 50, roughly half of them contractors","Most of those jobs go to other counties","Operations employ more than construction","The figure ignores remote workers"],
+    "\"Construction and operation are different promises.\""],
+  ME:[L.ai,"Per LBNL's 2023 estimates, where is most of US data centers' water footprint?",
+    ["Outside the fence: about 800 billion liters through electricity generation vs. 66 billion on site","Evaporative cooling towers on site","Chip fabs abroad","Leaky closed-loop cooling"],
+    "Many costs (water, air pollution, grid strain) land outside the jurisdiction that collects the taxes."],
+
+  MA:[L.race,"Around 1960, which theory gave economists reason to expect racial wage gaps to shrink to zero?",
+    ["Becker: competitive markets penalize discriminating employers, and sorting drives gaps toward zero","Chetty's neighborhood effects","Logan's income findings","An intergenerational elasticity of 0.35"],
+    "Charles asks why gaps persisted anyway, despite optimism from Brown v. Board, the Civil Rights Act and Becker."],
+  RI:[L.race,"The Bayer–Charles–Derenoncourt decomposition separates two convergence forces. Which pairing is right?",
+    ["Positional = race-specific; distributional = race-neutral","Positional = race-neutral; distributional = race-specific","Positional = wage levels; distributional = employment","Positional = migration; distributional = education"],
+    "Race-neutral forces are \"neutral in operation, not in effect.\" Rank gaps around the 50th–75th percentile stay stubborn."],
+  CT:[L.race,"What does Charles mean by \"racial capital\"?",
+    ["Resources, services and amenities especially valued by members of a racial group (barbershops, churches, job networks)","Total wealth by race","Government funds for minority businesses","Human capital from integrated schools"],
+    "Black households face a tradeoff between neighborhood quality and racial capital. Greater racial fluidity softens that tradeoff."],
+
+  NJ:[L.imm,"After the Bracero program ended in 1964, what happened in Bracero-exposed states?",
+    ["Native farm employment and wages didn't rise. Farms mechanized instead (e.g., tomato harvesters)","Native employment and wages jumped","Farm output collapsed","Wages rose but jobs fell"],
+    "Removing immigrant labor didn't help natives. It changed the technology."],
+  DE:[L.imm,"What does the lecture blame for US manufacturing job losses, instead of immigrants?",
+    ["Trade with China (Pierce & Schott) and industrial robots (Acemoglu & Restrepo)","The 1924 Immigration Act","H-1Bs and offshoring to India","Falling fertility"],
+    "Immigrants are \"likely NOT the cause,\" but there's a long history of scapegoating them (the Chinese Exclusion Act, the 1924 Act)."],
+  MD:[L.imm,"Why do public perceptions of immigration diverge from the evidence?",
+    ["Job losses are concentrated and visible, while consumer gains from lower prices are thinly dispersed","Economists haven't studied it","Immigrants are invisible high-skill workers","Uniformly positive media caused backlash"],
+    "The NAS panel found small effects on native wages, positive growth effects and lower prices. Losers complain louder."],
+  DC:[L.imm,"FINAL STOP: How did US immigration policy help create India's IT boom?",
+    ["The chance of migrating raised the expected CS wage premium, so Indian enrollment surged. H-1B caps and long green-card waits sent skilled workers home, and India became the top IT exporter by 2005","The US banned Indian workers","The US subsidized Indian colleges","India grew only after H-1Bs were abolished"],
+    "This is why \"brain drain\" concerns appear unfounded. Takeaway #1: the economics is simple, and the complexity is politics. 🎓"]
+};
+const QUESTIONS = {};
+for (const [code,[lecture,q,opts,explain]] of Object.entries(Q_RAW)) QUESTIONS[code] = {lecture,q,options:opts,answer:0,explain};
+/* QUESTIONS_END */
+
+/* ======================= STATE ======================= */
+const DEFAULT_LABUBUS = ["joey","noam","liberty","washington"];
+const SAVE_KEY = "ssRoadTrip.v2";
+let game = null; // {players:[{name,img,emoji,color,flags:[]}], stop:0, turn:0, answered:false, order:{}}
+
+// flagcdn has no D.C. flag, so draw it: white field, three red stars over two red bars
+const DC_FLAG = (()=>{
+  const star=(cx,cy,R)=>{ const r=R*.382, pts=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, d=i%2?r:R; pts.push((cx+d*Math.cos(a)).toFixed(2)+","+(cy+d*Math.sin(a)).toFixed(2)); } return `<polygon points="${pts.join(" ")}" fill="#e91436"/>`; };
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80"><rect width="160" height="80" fill="#fff"/>`+
+    star(48,18,10.5)+star(80,18,10.5)+star(112,18,10.5)+
+    `<rect x="0" y="33" width="160" height="15" fill="#e91436"/><rect x="0" y="56" width="160" height="15" fill="#e91436"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+})();
+const flagURL = code => code==="DC" ? DC_FLAG : `https://flagcdn.com/w160/us-${code.toLowerCase()}.png`;
+const $ = id => document.getElementById(id);
+
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(game)); }catch(e){ console.warn("Couldn't save (images may be too big)", e); } }
+function load(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)); }catch(e){ return null; } }
+
+/* ======================= BOARD ======================= */
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,text){const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);if(text!=null)el.textContent=text;return el}
+
+function buildBoard(){
+  const svg=$("map"); svg.innerHTML="";
+  const gStates=sv("g",{}), gLines=sv("g",{}), gRoute=sv("g",{id:"routeLayer"}), gStops=sv("g",{});
+  Object.keys(MAP.s).forEach(c=>{
+    const g=sv("g",{class:"st",id:"st-"+c}); g.appendChild(sv("title",{},NAMES[c]));
+    g.appendChild(sv("path",{d:MAP.s[c][0]})); gStates.appendChild(g);
+  });
+  // DC dot
+  gStates.appendChild(sv("circle",{cx:DC_DOT[0],cy:DC_DOT[1],r:3.5,class:"dcdot"}));
+  // leader lines for callouts
+  Object.keys(CALLOUT).forEach(c=>{const [x1,y1]=anchorPt(c),[x2,y2]=CALLOUT[c];gLines.appendChild(sv("line",{x1,y1,x2,y2,class:"leader"}))});
+  // stop markers
+  ROUTE.forEach((c,i)=>{
+    const [x,y]=stopPt(c); const g=sv("g",{class:"stop",id:"stop-"+c});
+    g.appendChild(sv("title",{},`Stop ${i+1}: ${NAMES[c]}`));
+    g.appendChild(sv("circle",{cx:x,cy:y,r:10})); g.appendChild(sv("text",{x,y},c));
+    gStops.appendChild(g);
+  });
+  const [sx,sy]=stopPt("AK"), [fx,fy]=stopPt("DC");
+  gStops.appendChild(sv("text",{x:sx-18,y:sy+26,class:"endtag"},"START"));
+  gStops.appendChild(sv("text",{x:fx-20,y:fy+24,class:"endtag"},"FINISH"));
+  svg.append(gStates,gLines,gRoute,gStops);
+  drawRoute();
+}
+
+function drawRoute(){
+  const g=$("routeLayer"); if(!g) return; g.innerHTML="";
+  for(let i=0;i<ROUTE.length-1;i++){
+    const [x1,y1]=stopPt(ROUTE[i]), [x2,y2]=stopPt(ROUTE[i+1]);
+    const fly=FLIGHTS.has(ROUTE[i]+">"+ROUTE[i+1]), done=game && i<game.stop;
+    if(fly){
+      const mx=(x1+x2)/2, my=Math.min(y1,y2)-40;
+      g.appendChild(sv("path",{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,class:"seg fly"+(done?" done":"")}));
+      g.appendChild(sv("text",{x:mx-9,y:my+18,class:"plane"},"✈️"));
+    } else g.appendChild(sv("line",{x1,y1,x2,y2,class:"seg road"+(done?" done":"")}));
+  }
+  placePieces();
+}
+
+function pieceHTML(p,size){
+  if(p.img) return `<img src="${p.img}" alt="">`;
+  if(p.avatar && window.Labubus) return Labubus.make(p.avatar,size||64,p.name);
+  return `<div class="emoji">🚐</div>`;
+}
+function faceHTML(p){ return p.img ? "" : pieceHTML(p,48); }
+function faceStyle(p){ return p.img ? `background-image:url('${p.img}')` : ""; }
+
+function placePieces(){
+  if(!game) return;
+  const layer=$("pieces"); layer.innerHTML="";
+  game.players.forEach((p,i)=>{
+    const [x,y]=stopPt(ROUTE[p.pos ?? 0]);
+    const others=game.players.filter(q=>(q.pos??0)===(p.pos??0));
+    const k=others.indexOf(p), off=(k-(others.length-1)/2)*26;
+    const el=document.createElement("div");
+    el.className="piece"+(i===game.turn&&!game.finished?" active":"");
+    el.style.left=((x+off)/940*100)+"%"; el.style.top=((y-6)/699*100)+"%";
+    el.innerHTML=pieceHTML(p,64); el.title=p.name;
+    layer.appendChild(el);
+  });
+}
+
+/* ======================= TURN FLOW ======================= */
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function render(){
+  const code = ROUTE[game.stop];
+  const q = QUESTIONS[code];
+  const player = game.players[game.turn];
+
+  // map
+  ROUTE.forEach((c,i)=>{
+    const won=game.players.some(p=>p.flags.includes(c)), cur=i===game.stop&&!game.finished;
+    const st=$("st-"+c);
+    if(st){ st.classList.toggle("visited", i<game.stop && !won); st.classList.toggle("won", won); st.classList.toggle("current", cur); }
+    const mk=$("stop-"+c); mk.classList.toggle("won",won); mk.classList.toggle("current",cur);
+  });
+  $("st-"+ROUTE[game.stop])?.parentNode.appendChild($("st-"+ROUTE[game.stop])); // bring current outline to front
+
+  $("stopFlag").src = flagURL(code); $("stopFlag").onerror = function(){this.style.display="none"};
+  $("stopFlag").style.display = "";
+  $("stopNum").textContent = `Stop ${game.stop+1} of ${ROUTE.length}`;
+  $("stopName").textContent = NAMES[code];
+  $("factHead").innerHTML = `🗺️ Cool <span class="fstate">${esc(NAMES[code])}</span> Fact`;
+  if(!game.finished) setOhio(code==="OH");
+  $("turnLine").innerHTML = game.finished ? "🏁 Road trip complete!" :
+    `<b>${esc(player.name)}</b>, you're driving. Answer to win the ${NAMES[code]} flag!`;
+
+  const f = FACTS[code];
+  document.querySelector(".qa-row").classList.toggle("wide", f.startsWith("IMG:"));
+  if(f.startsWith("IMG:")) $("fact").innerHTML = `<img src="${FACT_IMAGES[f.slice(4)]}" alt="Cool bug Fact's: Why do I always wish I were somewhere else, why can't I just be happy where I am" style="width:100%;border-radius:10px;background:#fff;display:block">`;
+  else $("fact").textContent = f;
+
+  $("lectureTag").textContent = q ? q.lecture : "";
+  $("hintBox").hidden = true;
+  $("hintBtn").style.display = q && !game.finished ? "" : "none";
+  $("question").textContent = q ? q.q : "(Question coming soon.)";
+  const opts = $("options"); opts.innerHTML = "";
+  $("result").className="result"; $("result").innerHTML="";
+  $("nextBtn").style.display = "none";
+
+  if(q){
+    if(!game.order[code]) { game.order[code] = shuffle([0,1,2,3]); save(); }
+    game.order[code].forEach((oi,k)=>{
+      const b=document.createElement("button");
+      b.className="opt"; b.dataset.oi=oi;
+      b.textContent = "ABCD"[k]+". "+q.options[oi];
+      b.onclick=()=>answer(oi);
+      opts.appendChild(b);
+    });
+    if(game.answered) showResult(game.lastPick);
+  }
+  const total=game.players.reduce((n,p)=>n+p.flags.length,0);
+  $("flagCount").textContent = total;
+  $("driverBadge").innerHTML = game.finished ? "" : `<div class="face">${pieceHTML(player,52)}</div>${esc(player.name)}<br>driving`;
+  renderPlayers();
+  drawRoute();
+}
+
+function answer(oi){
+  if(game.answered) return;
+  const code = ROUTE[game.stop];
+  const q = QUESTIONS[code];
+  const p = game.players[game.turn];
+  p.pos = game.stop;
+  game.answered = true; game.lastPick = oi;
+  if(oi === q.answer){ p.flags.push(code); confetti(code); }
+  save();
+  render();
+  // keep the explanation and the Next button on screen without manual scrolling
+  setTimeout(()=>$("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"}),60);
+}
+
+function showResult(oi){
+  const code = ROUTE[game.stop];
+  const q = QUESTIONS[code];
+  const correct = oi===q.answer;
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    const v=+b.dataset.oi;
+    if(v===q.answer) b.classList.add("right");
+    else if(v===oi) b.classList.add("wrong");
+  });
+  const r=$("result");
+  r.className = "result "+(correct?"good":"bad");
+  r.innerHTML = (correct ? `🎉 <b>Correct!</b> ${esc(game.players[game.turn].name)} collects the ${NAMES[code]} flag.` :
+                           `😬 <b>Not quite.</b> No flag this time.`) + `<br><span style="font-size:13px">${esc(q.explain)}</span>`;
+  const last = game.stop === ROUTE.length-1;
+  $("nextBtn").textContent = last ? "Finish the trip 🏁" : "Drive to next state ➜";
+  $("nextBtn").style.display = "";
+}
+
+function next(){
+  if(game.stop === ROUTE.length-1){ finish(); return; }
+  game.stop++; game.answered=false; game.lastPick=null;
+  game.turn = (game.turn+1) % game.players.length;
+  game.players[game.turn].pos = game.stop;
+  save(); render();
+  // jump back up to the new state's name/fact if the page had scrolled down
+  const side = document.querySelector(".side");
+  if(side.getBoundingClientRect().top < 0) side.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function finish(){
+  game.finished = true; save(); render();
+  const ranked = [...game.players].sort((a,b)=>b.flags.length-a.flags.length);
+  const top = ranked[0];
+  $("options").innerHTML = "";
+  $("lectureTag").textContent = "";
+  $("hintBox").hidden = true; $("hintBtn").style.display = "none";
+  $("question").innerHTML = `<b>🏁 You made it to D.C.!</b><br><br>` +
+    ranked.map((p,i)=>`${["🥇","🥈","🥉","🎖️"][i]||""} ${esc(p.name)}: ${p.flags.length} flags`).join("<br>") +
+    (game.players.length>1 ? `<br><br><b>${esc(top.name)}</b> wins the road trip!` : `<br><br>You got ${top.flags.length} of ${ROUTE.length} right.`);
+  $("result").className="result"; $("nextBtn").style.display="none";
+  for(let i=0;i<40;i++) setTimeout(()=>confetti(ROUTE[Math.floor(Math.random()*51)]), i*60);
+  setOhio(true, "finish");
+  // every Labubu comes out to celebrate: all the playable ones plus the Ohio crew
+  if(window.Labubus){
+    const SHORT = {liberty:"Liberty",troosevelt:"Teddy",fdr:"FDR",jfk:"JFK",bushw:"W. Bush",desantis:"DeSantis"};
+    const crew = Labubus.list.map(a=>[a.id, SHORT[a.id] || a.name.split(" ").pop()]).concat(OHIO_CREW.filter(([id])=>!Labubus.has(id)));
+    const box = document.createElement("div");
+    box.className = "ohio-crew finale-crew"; box.setAttribute("aria-hidden","true");
+    box.innerHTML = crew.map(([id,label],i)=>
+      `<div class="mate" style="animation-delay:${-i*.2}s"><div class="bounce" style="animation-delay:${(i%7)*.18}s">${Labubus.make(id,96,label+" Labubu")}</div><b>${esc(label)}</b><span class="hands"></span></div>`).join("");
+    $("question").after(box);
+  }
+}
+
+function renderPlayers(){
+  $("players").innerHTML = game.players.map((p,i)=>`
+    <div class="pl ${i===game.turn&&!game.finished?'active':''}">
+      <div class="face" style="${faceStyle(p)}">${faceHTML(p)}</div>
+      <div>
+        <div class="name">${esc(p.name)}</div>
+        <div class="flags">${p.flags.map(c=>`<img src="${flagURL(c)}" title="${NAMES[c]}" alt="${c}" onerror="this.outerHTML='<small>${c}</small>'">`).join("")}</div>
+      </div>
+      <div class="count">${p.flags.length} 🚩</div>
+    </div>`).join("");
+}
+
+function confetti(code){
+  const s=document.createElement("div");
+  s.className="confetti"; s.style.left=Math.random()*100+"vw";
+  s.innerHTML = Math.random()<.5 ? "🚩" : `<img src="${flagURL(code)}" style="height:18px">`;
+  document.body.appendChild(s); setTimeout(()=>s.remove(),1900);
+}
+
+/* ======================= NOAM'S "HINTS" (not actually hints) ======================= */
+const NOAM_HINTS = [
+  "You know who's smarter than me? The girl reading this.",
+  "Maybe the real post-MBA jobs are the friends we made along the way.",
+  "The butler did it.",
+  "If you're late to class, you must bring cookies for everyone.",
+  "Have you tried turning the question off and on again?",
+  "When in doubt, say \"it depends.\" That's 90% of an MBA.",
+  "The answer is in your heart. It might also be in the slides. I didn't check.",
+  "I would tell you, but then I'd have to invoice you.",
+  "Correlation is not causation. Neither is this hint.",
+  "Bid on your classes. That's not a hint, I'm just worried about you.",
+  "If two answers look right, the third one is lonely. Pick it out of kindness.",
+  "The Coase Theorem says we can negotiate. I'd like a snack.",
+  "I'm not saying it's C. I'm also not saying it isn't C.",
+  "Trust the process. I don't know what the process is.",
+  "Have you considered moving to Ohio? Everyone loves it there.",
+  "Never trust a hint from a Labubu in a polo.",
+  "Drink some water. Your brain is like 75% water and 25% Labubu facts.",
+  "Studies show 100% of people who answer this question will have answered this question.",
+  "Thank you for coming to me in your time of need. I have nothing.",
+  "Close your eyes and point at the screen. That's how I got into business school."
+];
+let hintDeck = [], hintTurn = 0;
+const HINTERS = [["noam","Noam"],["joey","Joey"]];   // Noam and Joey take turns giving "hints"
+function showHint(){
+  if(!hintDeck.length) hintDeck = shuffle(NOAM_HINTS.map((_,i)=>i));   // every saying once before any repeats
+  const [id,name] = HINTERS[hintTurn++ % HINTERS.length];
+  if(window.Labubus) $("hintNoam").innerHTML = Labubus.make(id,70,name+" Labubu");
+  $("hintBox").classList.toggle("joey", id==="joey");
+  $("hintText").textContent = NOAM_HINTS[hintDeck.pop()];
+  const box=$("hintBox"); box.hidden=true; void box.offsetWidth; box.hidden=false;   // replay the pop-in
+}
+
+/* ======================= OHIO MODE ======================= */
+const OHIO_SHOUTS = ["OHIO IS THE GREATEST STATE IN AMERICA","OHIO: EVERYONE LOVES IT HERE","🌰 O-H! 🌰","I-O! 🎆","OHIO > EVERYTHING",
+  "THE BEST STATE. IT'S NOT CLOSE.","OHIO 🫶","WELCOME HOME","SCIENTISTS AGREE: OHIO IS PERFECT","OHIO OHIO OHIO"];
+const OHIO_CREW = [["joey","Joey"],["lebron","LeBron"],["taft","Taft"],["dewine","DeWine"],["armstrong","Neil"],["harvey","Steve"],["halle","Halle"],["vance","Vance"]];
+const FINALE_SHOUTS = ["YAY!!","YOU DID IT!!","YOU'RE GOING TO ACE THIS TEST","Shota if you're reading this I love you",
+  "YAY YAY YAY","51 STOPS. ZERO FEAR.","STATE & SOCIETY CHAMPION 🏆","MOBARAK & SHAPIRO ARE SO PROUD","YOU DID IT!! 🎉","ACE IT 💯","YAY!! 🎉","YOU'RE GOING TO ACE THIS TEST 💯","GO OFF 🎆"];
+const BAND_TEXT = {
+  ohio:["🎆 OHIO IS THE GREATEST STATE IN AMERICA 🎆 OHIO: EVERYONE LOVES IT HERE 🌰 BUCKEYE NATION 🌰 THE OTHER 49 STATES ARE JEALOUS 🎇 OHIO IS THE GREATEST STATE IN AMERICA 🎆",
+        "✨ OHIO: EVERYONE LOVES IT HERE ✨ BIRTHPLACE OF AVIATION AND OF MY HEART ✨ OHIO > EVERYTHING ✨ SCIENTISTS AGREE: OHIO IS PERFECT ✨ OHIO: EVERYONE LOVES IT HERE ✨"],
+  finish:["🎉 YAY!! 🎉 YOU DID IT!! 🏁 YOU'RE GOING TO ACE THIS TEST 💯 51 STOPS, ALL DONE 🎆 YAY!! 🎉 YOU DID IT!! 🏁",
+          "✨ YOU'RE GOING TO ACE THIS TEST ✨ STATE & SOCIETY CHAMPION 🏆 MOBARAK & SHAPIRO ARE SO PROUD 💖 GO OFF 🎆 YAY!! ✨"]};
+const ohio = {on:false, mode:null, raf:0, shoutT:0, parts:[], last:0};
+function setOhio(on, mode){
+  const key = on ? (mode||"ohio") : null;
+  if(key===ohio.mode) return;
+  ohio.mode = key; ohio.on = !!key;
+  document.body.classList.toggle("ohio", ohio.on);
+  document.body.classList.toggle("finale", key==="finish");
+  if(key){ const bands=document.querySelectorAll(".ohio-band span"); bands[0].textContent=BAND_TEXT[key][0]; bands[1].textContent=BAND_TEXT[key][1]; }
+  if(window.eagleOhio) window.eagleOhio(ohio.on, key==="finish");
+  if(!ohio.on) document.querySelectorAll(".finale-crew").forEach(e=>e.remove());
+  cancelAnimationFrame(ohio.raf); clearInterval(ohio.shoutT);
+  document.querySelectorAll(".ohio-shout").forEach(e=>e.remove());
+  const cv=$("fireworks"), ctx=cv.getContext("2d");
+  if(!on){ ohio.parts=[]; ctx.clearRect(0,0,cv.width,cv.height); return; }
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!$("ohioCrew").children.length && window.Labubus)
+    $("ohioCrew").innerHTML = OHIO_CREW.map(([id,label],i)=>
+      `<div class="mate" style="animation-delay:${-i*.2}s"><div class="bounce" style="animation-delay:${i*.18}s">${Labubus.make(id,96,label+" Labubu")}</div><b>${label}</b><span class="hands"></span></div>`).join("");
+  shout(); ohio.shoutT = setInterval(shout, calm ? 6000 : 2200);
+  if(calm) return;
+  const fit=()=>{cv.width=innerWidth; cv.height=innerHeight;}; fit(); window.addEventListener("resize",fit);
+  const COLORS=["#ff3b4e","#ffffff","#8ec5ff","#ffc83d","#ff7ad9","#7dff9a"];
+  function burst(){
+    const x=cv.width*(.1+Math.random()*.8), y=cv.height*(.12+Math.random()*.45);
+    const c=COLORS[Math.floor(Math.random()*COLORS.length)], c2=COLORS[Math.floor(Math.random()*COLORS.length)];
+    const n=70+Math.floor(Math.random()*50);
+    for(let i=0;i<n;i++){
+      const a=Math.PI*2*i/n, v=2+Math.random()*4.5;
+      ohio.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:.008+Math.random()*.012,color:Math.random()<.7?c:c2,size:1.5+Math.random()*2});
+    }
+  }
+  function frame(t){
+    if(!ohio.on) return;
+    if(!document.hidden && t-ohio.last > 380+Math.random()*500){ burst(); if(Math.random()<.35) burst(); ohio.last=t; }
+    ctx.globalCompositeOperation="destination-out"; ctx.fillStyle="rgba(0,0,0,.18)"; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.globalCompositeOperation="lighter";
+    ohio.parts = ohio.parts.filter(p=>p.life>0);
+    for(const p of ohio.parts){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.vx*=.985; p.vy*=.985; p.life-=p.decay;
+      ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ohio.raf=requestAnimationFrame(frame);
+  }
+  ohio.raf=requestAnimationFrame(frame);
+}
+function shout(){
+  if(!ohio.on || document.hidden) return;
+  const d=document.createElement("div");
+  d.className="ohio-shout";
+  const list = ohio.mode==="finish" ? FINALE_SHOUTS : OHIO_SHOUTS;
+  d.textContent=list[Math.floor(Math.random()*list.length)];
+  d.style.left=(20+Math.random()*60)+"vw"; d.style.top=(15+Math.random()*65)+"vh";
+  d.style.fontSize=(1.8+Math.random()*2.2)+"rem";
+  document.body.appendChild(d); setTimeout(()=>d.remove(),2700);
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+$("hintBtn").onclick = showHint;
+if(window.Labubus){ $("hintFace").innerHTML = Labubus.make("noam",30,"Noam"); $("hintFace2").innerHTML = Labubus.make("joey",30,"Joey"); }
+
+/* ======================= SETUP ======================= */
+let draft = [], selRow = 0;
+function openSetup(){
+  const prev = load();
+  draft = prev?.players?.map(p=>({name:p.name,img:p.img,avatar:p.avatar||DEFAULT_LABUBUS[0]})) || [{name:"Player 1",img:null,avatar:DEFAULT_LABUBUS[0]}];
+  selRow = 0; renderSetup(); $("setup").style.display="flex";
+}
+function renderSetup(){
+  $("setupRows").innerHTML = draft.map((p,i)=>`
+    <div class="setup-row ${i===selRow?"sel":""}" data-row="${i}">
+      <div class="face" style="${faceStyle(p)}">${faceHTML(p)}</div>
+      <input type="text" value="${esc(p.name)}" data-i="${i}" maxlength="18" aria-label="Player ${i+1} name">
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        <label class="upload">upload a picture<input type="file" accept="image/*" data-i="${i}"></label>
+        ${draft.length>1?`<span class="upload" data-rm="${i}">remove</span>`:""}
+      </div>
+    </div>`).join("");
+  const cur = draft[selRow];
+  $("pickFor").textContent = "for " + (cur.name || "Player "+(selRow+1));
+  $("avgrid").innerHTML = Labubus.list.map(a=>`<button type="button" class="av ${!cur.img&&cur.avatar===a.id?"on":""}" data-av="${a.id}">${Labubus.make(a.id,62)}${esc(a.name)}</button>`).join("");
+  $("addPlayer").style.display = draft.length>=4 ? "none":"";
+  $("setupRows").querySelectorAll(".setup-row").forEach(r=>r.onclick=e=>{ if(e.target.closest("input,label,[data-rm]")) return; selRow=+r.dataset.row; renderSetup(); });
+  $("setupRows").querySelectorAll("input[type=text]").forEach(inp=>{
+    inp.onfocus=e=>{ const i=+e.target.dataset.i; if(i!==selRow){ selRow=i; renderSetup(); const el=document.querySelector(`#setupRows input[data-i="${i}"]`); el.focus(); el.setSelectionRange(el.value.length,el.value.length);} };
+    inp.oninput=e=>{ draft[+e.target.dataset.i].name=e.target.value; $("pickFor").textContent="for "+(e.target.value||"Player "+(selRow+1)); };
+  });
+  $("setupRows").querySelectorAll("input[type=file]").forEach(inp=>inp.onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    shrinkImage(f, url=>{ draft[+e.target.dataset.i].img=url; renderSetup(); });
+  });
+  $("avgrid").querySelectorAll(".av").forEach(b=>b.onclick=()=>{ draft[selRow].avatar=b.dataset.av; draft[selRow].img=null; renderSetup(); });
+  $("setupRows").querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>{ draft.splice(+x.dataset.rm,1); selRow=Math.min(selRow,draft.length-1); renderSetup(); });
+}
+// Downscale uploads so several pieces fit in browser storage
+function shrinkImage(file, cb){
+  const img=new Image(), rd=new FileReader();
+  rd.onload=()=>{ img.onload=()=>{
+    const S=160, c=document.createElement("canvas"); c.width=c.height=S;
+    const ctx=c.getContext("2d"), m=Math.min(img.width,img.height);
+    ctx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
+    cb(c.toDataURL("image/png"));
+  }; img.src=rd.result; };
+  rd.readAsDataURL(file);
+}
+$("addPlayer").onclick=()=>{ const i=draft.length; draft.push({name:"Player "+(i+1),img:null,avatar:DEFAULT_LABUBUS[i]}); selRow=i; renderSetup(); };
+$("startBtn").onclick=()=>{
+  game = {players:draft.map(p=>({...p,name:p.name.trim()||"Player",flags:[],pos:0})), stop:0, turn:0, answered:false, order:{}, finished:false};
+  $("setup").style.display="none"; save(); render();
+};
+$("newGameBtn").onclick=openSetup;
+$("nextBtn").onclick=next;
+
+/* ======================= BOOT ======================= */
+buildBoard();
+const saved = load();
+if(saved && saved.players && !saved.finished){ game = saved; render(); }
+else openSetup();
+</script>
+<script>
+/* Eagles that fly across the screen about once a minute.
+   The American-flag eagle is from the midterm tracker; the others are new for the road trip. */
+(function(){"use strict";
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var INK="#1c1118",FONT="Nunito,Arial Rounded MT Bold,Arial,sans-serif",SW=' stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"';
+var BACK=false; /* true while drawing a right-to-left flyer (the whole thing gets mirrored) */
+/* text that stays readable when the flyer is mirrored */
+function txt(x,y,str,size,fill,extra){return'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="'+FONT+'" font-weight="900" font-size="'+size+'" fill="'+fill+'"'+(BACK?' transform="translate('+(2*x)+' 0) scale(-1 1)"':'')+(extra||'')+'>'+str+'</text>'}
+/* a 74x46 flag on a pole, placed at (x,y) */
+function flagAt(x,y,inner,outline){return'<g transform="translate('+x+' '+y+') rotate(8)"><path d="M-3 -6 V70" stroke="'+INK+'" stroke-width="3"/>'+inner+(outline||'<rect x="0" y="0" width="74" height="46" rx="3" fill="none"'+SW.replace('3"','2.5"')+'/>')+'</g>'}
+/* Ohio's swallowtail burgee: red and white stripes, a blue triangle, the white "O" with a red center, and stars */
+var OH_SHAPE="M0 0 H74 L56 23 L74 46 H0 Z",OH_N=0;
+function ohioFlag(){var id="ohclip"+(++OH_N),st=[[13,8],[9,14],[7,23],[9,32],[13,38],[22,15],[22,31],[28,19],[28,27],[33,23]];
+  return'<defs><clipPath id="'+id+'"><path d="'+OH_SHAPE+'"/></clipPath></defs><g clip-path="url(#'+id+')"><rect x="0" y="0" width="74" height="46" fill="#fff"/>'+
+    [0,2,4].map(function(i){return'<rect x="0" y="'+(i*9.2)+'" width="74" height="9.2" fill="#c8102e"/>'}).join("")+
+    '<path d="M0 0 L44 23 L0 46 Z" fill="#002868"/><circle cx="17" cy="23" r="7" fill="#fff"/><circle cx="17" cy="23" r="4.2" fill="#c8102e"/>'+
+    st.map(function(p){return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" fill="#fff"/>'}).join("")+'</g>'}
+var FLAGS={
+  us:function(){return'<rect x="0" y="0" width="74" height="46" fill="#fff"/>'+[0,1,2,3,4,5,6].map(function(i){return'<rect x="0" y="'+(i*6.6)+'" width="74" height="3.3" fill="#b22234"/>'}).join("")+
+    '<rect x="0" y="0" width="32" height="23" fill="#3c3b6e"/>'+[[6,6],[16,6],[26,6],[11,12],[21,12],[6,18],[16,18],[26,18]].map(function(p){return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="#fff"/>'}).join("")},
+  bkash:function(){return'<rect x="0" y="0" width="74" height="46" rx="3" fill="#e2136e"/>'+txt(37,30,"bKash",17,"#fff")},
+  ai:function(){return'<rect x="0" y="0" width="74" height="46" rx="3" fill="#3c3b6e"/><circle cx="12" cy="12" r="3" fill="#9fa6ff"/><circle cx="62" cy="36" r="3" fill="#9fa6ff"/><path d="M12 12 L24 20 M62 36 L50 28" stroke="#9fa6ff" stroke-width="2"/>'+txt(37,32,"AI",24,"#ffc83d")},
+  cookies:function(){return'<rect x="0" y="0" width="74" height="46" rx="3" fill="#fdf0d5"/>'+[[16,14],[40,12],[60,26],[24,34],[48,36]].map(function(p,i){
+    return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#d9a35f" stroke="#8a5a2b" stroke-width="1.6"/>'+[[-3,-3],[3,-1],[-1,3],[4,4]].map(function(c){return'<circle cx="'+(p[0]+c[0])+'" cy="'+(p[1]+c[1])+'" r="1.6" fill="#4a2c17"/>'}).join("")}).join("")}
+};
+/* the tracker's eagle body, with optional headwear */
+function eagle(o){o=o||{};
+  return(o.noTail?'':'<path d="M26 66 L4 58 L8 70 L2 80 L28 76 Z" fill="#fff"'+SW+'/>')+
+    '<ellipse cx="66" cy="70" rx="44" ry="20" fill="#6b4423"'+SW+'/>'+
+    (o.noLegs?'':'<path d="M98 82 L106 96 M106 82 L114 94" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/>')+
+    (o.noWing?'':'<g class="wing"><path d="M62 54 C40 14 14 6 2 10 C18 22 22 30 20 36 C30 34 34 40 32 46 C42 44 48 50 46 56 Z" fill="#7d5230"'+SW+'/></g>')+
+    head(o)}
+function head(o){
+  return(o.blonde?'<path d="M90 52 C84 30 104 22 124 30 C116 34 112 40 112 46 Z" fill="#f5c84b"'+SW+'/>':'')+
+    '<circle cx="112" cy="56" r="18" fill="#fff"'+SW+'/>'+
+    '<path d="M126 50 C140 50 146 58 140 66 C136 62 132 62 128 64 Z" fill="#f2b632"'+SW+'/>'+
+    '<circle cx="117" cy="51" r="3.6" fill="'+INK+'"/><path d="M110 45 L122 47" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
+    (o.blonde?'<path d="M96 40 C100 22 132 18 138 40 C128 32 118 30 108 34 C104 36 100 38 96 40 Z" fill="#ffd95e"'+SW+'/><path d="M104 32 C114 26 126 26 134 34" fill="none" stroke="#e0ac2b" stroke-width="2.5"/>':'')+
+    (o.santa?santaHat(112,40):'')+
+    (o.goggles?'<rect x="104" y="44" width="22" height="12" rx="6" fill="#9fd3ff"'+SW+'/><path d="M96 48 L104 48" stroke="'+INK+'" stroke-width="3"/>':'')}
+function santaHat(cx,cy){return'<g transform="translate('+(cx-112)+' '+(cy-40)+')"><path d="M94 42 C96 20 116 10 134 14 C146 16 150 28 146 36 C140 30 134 30 132 34 C134 38 134 40 134 42 Z" fill="#d62828"'+SW+'/>'+
+  '<rect x="90" y="38" width="48" height="10" rx="5" fill="#fff"'+SW+'/><circle cx="147" cy="38" r="6" fill="#fff"'+SW+'/></g>'}
+function svgWrap(w,h,body){return'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><g class="bob">'+body+'</g></svg>'}
+function joeyRider(x,y,size){if(!window.Labubus)return'';var j=Labubus.make("joey",size,"Joey Labubu");
+  return j.replace('<svg ','<svg x="'+x+'" y="'+y+'" ').replace(/ width="\d+"/,' width="'+size+'"').replace(/ height="\d+"/,' height="'+Math.round(size*470/360)+'"')}
+
+var KINDS={
+  us:function(){return svgWrap(220,150,flagAt(118,92,FLAGS.us())+eagle())},
+  bkash:function(){return svgWrap(220,150,flagAt(118,92,FLAGS.bkash())+eagle())},
+  ohio:function(){return svgWrap(220,150,flagAt(118,92,ohioFlag(),'<path d="'+OH_SHAPE+'" fill="none"'+SW.replace('3"','2.5"')+'/>')+eagle())},
+  ai:function(){return svgWrap(220,170,'<g transform="translate(0 20)">'+flagAt(118,92,FLAGS.ai())+eagle({noWing:true})+joeyRider(34,-36,64)+
+      '<g class="wing"><path d="M62 54 C40 14 14 6 2 10 C18 22 22 30 20 36 C30 34 34 40 32 46 C42 44 48 50 46 56 Z" fill="#7d5230"'+SW+'/></g></g>')},
+  cookies:function(){return svgWrap(220,150,flagAt(118,92,FLAGS.cookies())+eagle({blonde:true}))},
+  competitor:function(){
+    /* a little prop plane towing a banner; the eagle is in the cockpit with goggles */
+    var banner='<g><path d="M4 66 L60 66" stroke="'+INK+'" stroke-width="2"/><path d="M-196 50 H6 V84 H-196 L-184 67 Z" fill="#fff"'+SW+'/>'+txt(-92,74,"COMPETITOR",19,"#b22234")+'</g>';
+    var plane='<g transform="translate(200 0)">'+banner+
+      '<path d="M60 62 C60 50 90 46 140 48 C170 49 186 56 188 66 C186 76 170 82 140 82 C90 84 60 78 60 62 Z" fill="#b22234"'+SW+'/>'+
+      '<path d="M66 60 L48 40 L64 40 L84 58 Z" fill="#8f1b2a"'+SW+'/>'+
+      '<path d="M110 70 L96 104 L118 104 L138 72 Z" fill="#e8ecf5"'+SW+'/>'+
+      '<path d="M100 54 C104 40 130 38 136 52" fill="#bfe3ff" fill-opacity=".45"'+SW+'/>'+
+      '<g transform="translate(18 2) scale(.8)">'+head({goggles:true})+'</g>'+
+      '<circle cx="190" cy="66" r="6" fill="'+INK+'"/><g class="prop"><ellipse cx="192" cy="66" rx="4" ry="26" fill="#d0d4dc"'+SW.replace('3"','2"')+'/></g>'+
+      txt(124,72,"★",14,"#fff")+'</g>';
+    return svgWrap(590,165,'<g transform="scale(1.4)">'+plane+'</g>')},
+  sleigh:function(){
+    /* Santa eagle in a sleigh, pulled by eight reindeer with Rudolph in front */
+    function deer(x,red){return'<g transform="translate('+x+' 0)"><g class="gallop">'+
+      '<path d="M8 74 L4 100 M18 76 L22 100 M44 76 L40 100 M54 74 L60 100" stroke="#5a3b22" stroke-width="5" stroke-linecap="round"/>'+
+      '<ellipse cx="32" cy="66" rx="30" ry="14" fill="#8b5a33"'+SW+'/><path d="M52 60 L64 40" stroke="#8b5a33" stroke-width="10" stroke-linecap="round"/>'+
+      '<ellipse cx="70" cy="38" rx="12" ry="9" fill="#8b5a33"'+SW+'/>'+
+      '<path d="M66 30 L60 14 M60 14 L54 10 M60 14 L62 6 M72 30 L76 14 M76 14 L82 10 M76 14 L72 6" stroke="#6b4423" stroke-width="3" stroke-linecap="round" fill="none"/>'+
+      '<circle cx="74" cy="35" r="2.4" fill="'+INK+'"/>'+
+      '<circle cx="83" cy="40" r="'+(red?6:4)+'" fill="'+(red?'#ff2a2a':'#3b2416')+'"'+(red?' class="glow"':'')+'/>'+
+      '<path d="M50 62 L60 64" stroke="#d62828" stroke-width="4"/></g></g>'}
+    var sleigh='<path d="M10 96 C20 110 140 110 160 92" fill="none" stroke="#e3b341" stroke-width="6" stroke-linecap="round"/>'+
+      '<path d="M20 50 L150 50 C160 50 162 64 156 74 L140 92 L30 92 C18 92 12 80 14 66 Z" fill="#d62828"'+SW+'/>'+
+      '<path d="M24 58 H146" stroke="#e3b341" stroke-width="4"/>'+
+      '<path d="M26 48 C20 30 40 22 56 30 L60 50 Z" fill="#7a3e1c"'+SW+'/>'; /* sack of presents */
+    var santa='<g transform="translate(36 -6) scale(.9)">'+eagle({santa:true,noLegs:true,noTail:true})+'</g>';
+    var reins='<path d="M150 66 Q420 40 760 66" fill="none" stroke="#5a3b22" stroke-width="2"/>';
+    var team='';[180,270,360,450,540,630,720,810].forEach(function(x){team+=deer(x,false)});
+    team+=deer(900,true); /* Rudolph leads */
+    return svgWrap(1000,120,reins.replace('760','920')+team+sleigh+santa)}
+};
+var ORDER=["us","bkash","ai","competitor","cookies","sleigh"];
+function fly(kind,dir){
+  var k=kind||ORDER[Math.floor(Math.random()*ORDER.length)],back=dir===undefined?Math.random()<.4:!!dir;
+  BACK=back;var html=KINDS[k]();BACK=false;
+  var d=document.createElement("div");d.className="flyer flyer-"+k+(back?" rtl":"");d.innerHTML=html;
+  d.style.top=(8+Math.random()*60)+"vh";d.style.animationDuration=(k==="sleigh"?16:9)+Math.random()*5+"s";
+  d.addEventListener("animationend",function(e){if(e.target===d)d.remove()});document.body.appendChild(d);return d}
+window.flyEagle=fly;
+/* only launch while the page is visible, so eagles don't pile up in a hidden tab */
+function loop(){if(!document.hidden&&!OHIO.on)fly();setTimeout(loop,50000+Math.random()*20000)}
+/* In Ohio, only Ohio-flag eagles fly, and a lot more often */
+var OHIO={on:false,mix:false,t:0};
+function pick(){return OHIO.mix?ALL[Math.floor(Math.random()*ALL.length)]:"ohio"}
+var ALL=ORDER.concat(["ohio","ohio"]);
+function ohioFlyer(){if(!OHIO.on)return;if(!document.hidden){fly(pick());if(Math.random()<.35)setTimeout(function(){OHIO.on&&fly(pick())},900)}
+  OHIO.t=setTimeout(ohioFlyer,6000+Math.random()*5000)}
+window.eagleOhio=function(on,mix){mix=!!mix;if(on===OHIO.on&&mix===OHIO.mix)return;OHIO.on=on;OHIO.mix=mix;clearTimeout(OHIO.t);
+  if(on){if(!mix)document.querySelectorAll(".flyer:not(.flyer-ohio)").forEach(function(e){e.remove()});OHIO.t=setTimeout(ohioFlyer,800)}
+  else document.querySelectorAll(".flyer-ohio").forEach(function(e){e.remove()})};
+if(document.body.classList.contains("ohio"))window.eagleOhio(true);
+document.addEventListener("visibilitychange",function(){if(document.hidden)document.querySelectorAll(".flyer").forEach(function(e){e.remove()})});
+setTimeout(loop,6000);
+})();
+</script>
+</body>
+</html>
