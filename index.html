@@ -1066,14 +1066,24 @@ const NOAM_HINTS = [
   "Thank you for coming to me in your time of need. I have nothing.",
   "Close your eyes and point at the screen. That's how I got into business school."
 ];
-let hintDeck = [], hintTurn = 0;
+let hintDeck = null, hintTurn = 0;
 const HINTERS = [["noam","Noam"],["joey","Joey"]];   // Noam and Joey take turns giving "hints"
+const H_GIRL = NOAM_HINTS.findIndex(h=>h.includes("The girl reading this"));
+// some lines only make sense from one Labubu
+const ONLY = { [NOAM_HINTS.findIndex(h=>h.includes("Labubu in a polo"))]:"noam",
+               [NOAM_HINTS.findIndex(h=>h.includes("moving to Ohio"))]:"joey" };
+const allowed = (i,id) => !ONLY[i] || ONLY[i]===id;
 function showHint(){
-  if(!hintDeck.length) hintDeck = shuffle(NOAM_HINTS.map((_,i)=>i));   // every saying once before any repeats
+  // the very first hint is always "the girl reading this"; after that, every saying once before any repeats
+  if(hintDeck===null) hintDeck = shuffle(NOAM_HINTS.map((_,i)=>i).filter(i=>i!==H_GIRL)).concat(H_GIRL);
   const [id,name] = HINTERS[hintTurn++ % HINTERS.length];
+  let k = -1;
+  for(let n=hintDeck.length-1;n>=0;n--) if(allowed(hintDeck[n],id)){ k=n; break; }
+  if(k<0){ hintDeck = shuffle(NOAM_HINTS.map((_,i)=>i)).concat(hintDeck); k = hintDeck.findLastIndex(i=>allowed(i,id)); }
+  const pick = hintDeck.splice(k,1)[0];
   if(window.Labubus) $("hintNoam").innerHTML = Labubus.make(id,70,name+" Labubu");
   $("hintBox").classList.toggle("joey", id==="joey");
-  $("hintText").textContent = NOAM_HINTS[hintDeck.pop()];
+  $("hintText").textContent = NOAM_HINTS[pick];
   const box=$("hintBox"); box.hidden=true; void box.offsetWidth; box.hidden=false;   // replay the pop-in
 }
 
