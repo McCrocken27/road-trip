@@ -219,6 +219,15 @@
   body.finale .finale-crew .mate{width:min(74px,17vw);margin:0 -4px}
   body.finale .finale-crew .mate b{font-size:.6rem;padding:1px 6px;max-width:90px;overflow:hidden;text-overflow:ellipsis}
   @media (max-width:760px){body.ohio .stop-head{flex-wrap:wrap}body.ohio .ohio-crew{margin:6px auto 0}}
+  /* New York party: Empire State blue & gold, Noam + FDR */
+  body.ohio.nyc{background:linear-gradient(120deg,#001b4d,#003893,#ff6f00,#ffc72c,#0a4fb3,#001b4d);background-size:400% 400%}
+  body.nyc .card{box-shadow:0 0 22px rgba(255,199,44,.6),0 6px 0 #001b4d}
+  body.nyc .ohio-band{background:linear-gradient(90deg,#003893,#ffc72c,#003893);text-shadow:2px 2px 0 #001b4d}
+  body.nyc .ohio-band.bot{background:linear-gradient(90deg,#ff6f00,#ffc72c,#ff6f00)}
+  body.nyc .ohio-shout{text-shadow:3px 3px 0 #003893,6px 6px 0 #ff6f00,0 0 30px #ffc72c}
+  body.nyc .ohio-crew .mate{width:min(86px,12vw);margin:0 4px}
+  body.nyc .ohio-crew .mate b{background:#003893;box-shadow:0 2px 0 #001b4d}
+  body.nyc .ohio-crew .hands{right:-22px}
   .ohio-crew .mate{position:relative;width:min(58px,8vw);margin:0 -6px;text-align:center;transform-origin:50% 100%;animation:crewSway 1.4s ease-in-out infinite}
   .ohio-crew .mate:nth-child(even){animation-name:crewSway2}
   .ohio-crew .mate svg{width:100%;height:auto;display:block}
@@ -920,7 +929,7 @@ function render(){
   $("stopNum").textContent = `Stop ${game.stop+1} of ${ROUTE.length}`;
   $("stopName").textContent = NAMES[code];
   $("factHead").innerHTML = `🗺️ Cool <span class="fstate">${esc(NAMES[code])}</span> Fact`;
-  if(!game.finished) setOhio(code==="OH");
+  if(!game.finished) setOhio(code==="OH"||code==="NY", code==="NY"?"ny":"ohio");
   $("turnLine").innerHTML = game.finished ? "🏁 Road trip complete!" :
     `<b>${esc(player.name)}</b>, you're driving. Answer to win the ${NAMES[code]} flag!`;
 
@@ -1093,7 +1102,12 @@ const OHIO_SHOUTS = ["OHIO IS THE GREATEST STATE IN AMERICA","OHIO: EVERYONE LOV
 const OHIO_CREW = [["joey","Joey"],["lebron","LeBron"],["taft","Taft"],["dewine","DeWine"],["armstrong","Neil"],["harvey","Steve"],["halle","Halle"],["vance","Vance"]];
 const FINALE_SHOUTS = ["YAY!!","YOU DID IT!!","YOU'RE GOING TO ACE THIS TEST","Shota if you're reading this I love you",
   "YAY YAY YAY","51 STOPS. ZERO FEAR.","STATE & SOCIETY CHAMPION 🏆","MOBARAK & SHAPIRO ARE SO PROUD","YOU DID IT!! 🎉","ACE IT 💯","YAY!! 🎉","YOU'RE GOING TO ACE THIS TEST 💯","GO OFF 🎆"];
+const NY_SHOUTS = ["NEW YORK!!! 🗽","THE EMPIRE STATE 🏙️","NOAM 🤝 FDR","A NEW DEAL FOR EVERYONE 🎉","BIG APPLE ENERGY 🍎",
+  "BAGELS FOR THE WHOLE CLASS 🥯","FIRESIDE CHAT? MORE LIKE FIRESIDE PARTY 🔥","THE ONLY THING WE HAVE TO FEAR IS... NOTHING 🎆","NYC 🗽 NYC 🗽","HYDE PARK REPRESENT 🎩"];
+const NY_CREW = [["noam","Noam"],["fdr","FDR"]];
 const BAND_TEXT = {
+  ny:["🗽 NEW YORK!!! 🗽 NOAM & FDR ARE CELEBRATING 🎉 THE EMPIRE STATE 🏙️ A NEW DEAL FOR EVERYONE 🎆 BIG APPLE ENERGY 🍎 NEW YORK!!! 🗽",
+      "✨ FIRESIDE CHAT, BUT MAKE IT A PARTY 🔥 NOAM 🤝 FDR ✨ BAGELS FOR THE WHOLE CLASS 🥯 THE ONLY THING WE HAVE TO FEAR IS NOTHING ✨ NYC NYC NYC ✨"],
   ohio:["🎆 OHIO IS THE GREATEST STATE IN AMERICA 🎆 OHIO: EVERYONE LOVES IT HERE 🌰 BUCKEYE NATION 🌰 THE OTHER 49 STATES ARE JEALOUS 🎇 OHIO IS THE GREATEST STATE IN AMERICA 🎆",
         "✨ OHIO: EVERYONE LOVES IT HERE ✨ BIRTHPLACE OF AVIATION AND OF MY HEART ✨ OHIO > EVERYTHING ✨ SCIENTISTS AGREE: OHIO IS PERFECT ✨ OHIO: EVERYONE LOVES IT HERE ✨"],
   finish:["🎉 YAY!! 🎉 YOU DID IT!! 🏁 YOU'RE GOING TO ACE THIS TEST 💯 51 STOPS, ALL DONE 🎆 YAY!! 🎉 YOU DID IT!! 🏁",
@@ -1105,21 +1119,25 @@ function setOhio(on, mode){
   ohio.mode = key; ohio.on = !!key;
   document.body.classList.toggle("ohio", ohio.on);
   document.body.classList.toggle("finale", key==="finish");
+  document.body.classList.toggle("nyc", key==="ny");
   if(key){ const bands=document.querySelectorAll(".ohio-band span"); bands[0].textContent=BAND_TEXT[key][0]; bands[1].textContent=BAND_TEXT[key][1]; }
-  if(window.eagleOhio) window.eagleOhio(ohio.on, key==="finish");
+  if(window.eagleOhio) window.eagleOhio(key==="ohio"||key==="finish", key==="finish");
   if(!ohio.on) document.querySelectorAll(".finale-crew").forEach(e=>e.remove());
   cancelAnimationFrame(ohio.raf); clearInterval(ohio.shoutT);
   document.querySelectorAll(".ohio-shout").forEach(e=>e.remove());
   const cv=$("fireworks"), ctx=cv.getContext("2d");
   if(!on){ ohio.parts=[]; ctx.clearRect(0,0,cv.width,cv.height); return; }
   const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!$("ohioCrew").children.length && window.Labubus)
-    $("ohioCrew").innerHTML = OHIO_CREW.map(([id,label],i)=>
+  const crewKey = key==="ny" ? "ny" : "ohio";
+  if($("ohioCrew").dataset.crew!==crewKey && window.Labubus){
+    $("ohioCrew").dataset.crew = crewKey;
+    $("ohioCrew").innerHTML = (crewKey==="ny" ? NY_CREW : OHIO_CREW).map(([id,label],i)=>
       `<div class="mate" style="animation-delay:${-i*.2}s"><div class="bounce" style="animation-delay:${i*.18}s">${Labubus.make(id,96,label+" Labubu")}</div><b>${label}</b><span class="hands"></span></div>`).join("");
+  }
   shout(); ohio.shoutT = setInterval(shout, calm ? 6000 : 2200);
   if(calm) return;
   const fit=()=>{cv.width=innerWidth; cv.height=innerHeight;}; fit(); window.addEventListener("resize",fit);
-  const COLORS=["#ff3b4e","#ffffff","#8ec5ff","#ffc83d","#ff7ad9","#7dff9a"];
+  const COLORS = key==="ny" ? ["#ffc72c","#ffffff","#ff6f00","#4f8fe6","#7dd3c0","#ffc72c"] : ["#ff3b4e","#ffffff","#8ec5ff","#ffc83d","#ff7ad9","#7dff9a"];
   function burst(){
     const x=cv.width*(.1+Math.random()*.8), y=cv.height*(.12+Math.random()*.45);
     const c=COLORS[Math.floor(Math.random()*COLORS.length)], c2=COLORS[Math.floor(Math.random()*COLORS.length)];
@@ -1149,7 +1167,7 @@ function shout(){
   if(!ohio.on || document.hidden) return;
   const d=document.createElement("div");
   d.className="ohio-shout";
-  const list = ohio.mode==="finish" ? FINALE_SHOUTS : OHIO_SHOUTS;
+  const list = ohio.mode==="finish" ? FINALE_SHOUTS : ohio.mode==="ny" ? NY_SHOUTS : OHIO_SHOUTS;
   d.textContent=list[Math.floor(Math.random()*list.length)];
   d.style.left=(20+Math.random()*60)+"vw"; d.style.top=(15+Math.random()*65)+"vh";
   d.style.fontSize=(1.8+Math.random()*2.2)+"rem";
